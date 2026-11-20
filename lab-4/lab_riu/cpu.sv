@@ -14,11 +14,6 @@ module cpu(
 	
 	logic [11:0] PC_EX;
 
-	logic [11:0] branch_addr_EX;
-	logic [11:0] jal_addr_EX;
-	logic [11:0] jalr_addr_EX;
-
-
 	logic [1:0] pcsrc_EX;
 
 	logic stall_FETCH;
@@ -39,9 +34,15 @@ module cpu(
 	logic [11:0] imm12;
 	logic [19:0] imm20;
 	
-	assign jalr_offset_EX = instruction_EX[31:20];
-	assign jalr_addr_EX = readdata1_EX[11:0] + 
-			      {{2{jalr_offset[11]}}, jalr_offset[11:2]};
+	logic [11:0] branch_addr_EX;
+	logic [11:0] jal_addr_EX;
+	logic [11:0] jalr_addr_EX;
+	
+	logic [11:0] branch_offset_EX;
+	logic [19:0] jal_offset_EX;
+	logic [11:0] jalr_offset_EX;
+	
+	logic [31:0] R;
 	
 	instruction_decoder ins_d(
 		// input
@@ -56,7 +57,13 @@ module cpu(
 		.opcode(opcode),
 		.imm12(imm12),
 		.imm20(imm20)
+		.branch_offset_EX(branch_offset_EX),
+		.jal_offset_EX(jal_offset_EX),
+		.jalr_offset_EX(jalr_offset_EX)
 	);
+	
+	assign branch_addr_EX = PC_EX + {branch_offset_EX[12],branch_offset_EX[12:2]};
+	assign jal_addr_EX = PC_EX + jal_offset_EX[13:2];
 	
 	logic [31:0] imm12_ext;
 	
@@ -78,13 +85,17 @@ module cpu(
 		.funct3(funct3),
 		.funct7(funct7),
 		.csr(imm12),
+		.stall_EX(stall_EX)
+		.R(R),
 		
 		// output
 		.alusrc_EX(alusrc_EX),
 		.regsel_EX(regsel_EX),
 		.aluop_EX(aluop_EX),
 		.regwrite_EX(regwrite_EX),
-		.GPIO_we(GPIO_we)
+		.GPIO_we(GPIO_we),
+		.stall_FETCH(stall_FETCH),
+		.pcsrc_EX(pcsrc_EX)
 	);
 	
 	logic [1:0] regsel_wb;
@@ -111,12 +122,14 @@ module cpu(
 		.readdata2(readdata2)
 	);
 	
+	assign jalr_addr_EX = readdata1[11:0] + 
+			      {{2{jalr_offset_EX[11]}}, jalr_offset_EX[11:2]};
+	
 	// mux for alu B input
 	assign alu_mux = alusrc_EX ? imm12_ext : readdata2;
 	
 	
 	// alu :3
-	logic [31:0] R;
 	alu alu_f(
 		// input
 		.A(readdata1),
@@ -126,6 +139,8 @@ module cpu(
 		// output
 		.R(R)
 	);
+	
+	
 	
 	// loop back to writedata function in regfile
 	assign regsel_mux = (regsel_wb == 2'b00) ? GPIO_in :
@@ -145,10 +160,11 @@ module cpu(
 			
 		end else begin
 			//PC_FETCH <= PC_FETCH + 1'b1;
+			PC_EX <= PC_FETCH;
 			instruction_EX <= inst_ram[PC_FETCH];
 		end
 		
-		regdest_wb <= rd;
+		regdest_wb <= rd;_E
 		regwrite_wb <= regwrite_EX;
 		regsel_wb <= regsel_EX;;
 		R_wb <= R;

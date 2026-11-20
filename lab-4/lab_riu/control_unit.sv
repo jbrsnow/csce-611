@@ -4,12 +4,16 @@ module control_unit(
 	input [2:0]	funct3,
 	input [6:0]	funct7,
 	input [11:0]	csr,
+	input 		stall_EX,
+	input [31:0]	R,
 	
 	output logic 		alusrc_EX,
 	output logic [1:0]	regsel_EX,
 	output logic [3:0]	aluop_EX,
 	output logic		regwrite_EX,
-	output logic		GPIO_we
+	output logic		GPIO_we,
+	output logic		stall_FETCH,
+	output logic [1:0]	pcsrc_EX
 
 );
 // So controlling!! o_0
@@ -183,7 +187,7 @@ always_comb begin
 			regwrite_EX = 1'b0;
 		end	
 	end
-
+	
 	// u-type instruction
 	else if (opcode == 7'h37) begin
 		GPIO_we    = 1'b0;
@@ -217,21 +221,40 @@ always_comb begin
 	else if (opcode == 7'h63) begin
 		if (funct3 == 1'h0) begin		// beq
 			aluop_EX = 4'b0100;
+			if (R == 32'b0) begin
+				pcsrc_EX = 2'b01;
+			end
+			
 		end
 		else if (funct3 == 1'h1) begin		// bne
 			aluop_EX = 4'b0100;
+			if (R != 32'b0) begin
+				pcsrc_EX = 2'b01;
+			end
 		end
 		else if (funct3 == 1'h4) begin		// blt
 			aluop_EX = 4'b1100;
+			if (R == 32'b1) begin
+				pcsrc_EX = 2'b01;
+			end
 		end
 		else if (funct3 == 1'h5) begin		// bge
 			aluop_EX = 4'b1100;
+			if (R == 32'b0) begin
+				pcsrc_EX = 2'b01;
+			end
 		end
 		else if (funct3 == 1'h6) begin		// bltu
 			aluop_EX = 4'b1101;
+			if (R == 32'b1) begin
+				pcsrc_EX = 2'b01;
+			end
 		end
 		else if (funct3 == 1'h7) begin		// bgeu
 			aluop_EX = 4'b1101;
+			if (R == 32'b0) begin
+				pcsrc_EX = 2'b01;
+			end
 		end
 		
 	end
@@ -239,6 +262,9 @@ always_comb begin
 	// j-type (kinda)
 	else if (opcode == 7'h6f) begin			// jal
 		
+	end
+	else if (opcode == 7'hc7) begin			// jalr
+	
 	end
 end
 endmodule
