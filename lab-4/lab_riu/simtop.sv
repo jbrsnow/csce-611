@@ -42,7 +42,7 @@ module simtop;
 	initial begin
 		KEY <= 4'he; #10;
 		KEY <= 4'hf;
-		#1000;
+		#10000;
 		for (int i = 1; i < 22; i++) begin
 			$display("Register %0d = %h", i, dut.mycpu.reg_f.mem[i]);
 		end

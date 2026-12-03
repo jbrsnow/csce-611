@@ -9,7 +9,7 @@ module instruction_decoder(
 	output [6:0]	opcode,
 	output [11:0]	imm12,
 	output [19:0]	imm20,
-	output [11:0] 	branch_offset_EX,
+	output [12:0] 	branch_offset_EX,
 	output [19:0] 	jal_offset_EX,
 	output [11:0]	jalr_offset_EX
 );
@@ -24,10 +24,10 @@ module instruction_decoder(
 	assign imm20 = 	instruction_EX[31:12];	// used in U-type
 	
 	assign branch_offset_EX = {instruction_EX[31], instruction_EX[7],
-				   instruction_EX[30:25], instruction_EX[11:8], 1’b0};
+				   instruction_EX[30:25], instruction_EX[11:8], 1'b0};
 	
 	assign jal_offset_EX = {instruction_EX[31],instruction_EX[19:12],
-				instruction_EX[20],instruction_EX[30:21],1’b0};
+				instruction_EX[20],instruction_EX[30:21],1'b0};
 	
 	assign jalr_offset_EX = instruction_EX[31:20];
 endmodule

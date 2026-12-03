@@ -38,7 +38,7 @@ module cpu(
 	logic [11:0] jal_addr_EX;
 	logic [11:0] jalr_addr_EX;
 	
-	logic [11:0] branch_offset_EX;
+	logic [12:0] branch_offset_EX;
 	logic [19:0] jal_offset_EX;
 	logic [11:0] jalr_offset_EX;
 	
@@ -56,7 +56,7 @@ module cpu(
 		.rd(rd),
 		.opcode(opcode),
 		.imm12(imm12),
-		.imm20(imm20)
+		.imm20(imm20),
 		.branch_offset_EX(branch_offset_EX),
 		.jal_offset_EX(jal_offset_EX),
 		.jalr_offset_EX(jalr_offset_EX)
@@ -85,7 +85,7 @@ module cpu(
 		.funct3(funct3),
 		.funct7(funct7),
 		.csr(imm12),
-		.stall_EX(stall_EX)
+		.stall_EX(stall_EX),
 		.R(R),
 		
 		// output
@@ -141,12 +141,11 @@ module cpu(
 	);
 	
 	
-	
 	// loop back to writedata function in regfile
 	assign regsel_mux = (regsel_wb == 2'b00) ? GPIO_in :
 			    (regsel_wb == 2'b01) ? {imm20_wb, 12'b0} :
 			    (regsel_wb == 2'b10) ? R_wb :
-			    (regsel_wb == 2'b11) ? {20'b0, PC_EX} :
+			    (regsel_wb == 2'b11) ? {20'b0, PC_EX + 12'b1} :
 			    			   32'b0;
 	
 
@@ -155,31 +154,40 @@ module cpu(
 	always_ff @(posedge clk) begin
 		if (~rst_n) begin
 			PC_FETCH <= 12'd0;
+			PC_EX <= 12'd0;
 			instruction_EX <= 32'd0;
-			
-			
+			stall_EX <= 1'b0;
+			regdest_wb <= 5'd0;
+			regwrite_wb <= 1'b0;
+			regsel_wb <= 2'b00;
+			R_wb <= 32'd0;
+			imm20_wb <= 20'd0;
 		end else begin
-			//PC_FETCH <= PC_FETCH + 1'b1;
 			PC_EX <= PC_FETCH;
-			instruction_EX <= inst_ram[PC_FETCH];
+			
+			if (stall_FETCH) begin
+			    instruction_EX <= 32'h00000013; // addi x0, x0, 0
+			end
+			else begin
+			    instruction_EX <= inst_ram[PC_FETCH];
+			end
+
+			stall_EX <= stall_FETCH;
+			regdest_wb <= rd;
+			regwrite_wb <= regwrite_EX;
+			regsel_wb <= regsel_EX;
+			R_wb <= R;
+			imm20_wb <= imm20;
+
+			PC_FETCH <= (pcsrc_EX == 2'b00) ? PC_FETCH + 1'b1 :
+				    (pcsrc_EX == 2'b01) ? branch_addr_EX :
+				    (pcsrc_EX == 2'b10) ? jal_addr_EX :
+				    (pcsrc_EX == 2'b11) ? jalr_addr_EX :
+						          PC_FETCH + 1'b1;
+
+			if (GPIO_we) begin
+			    io2_out <= readdata1;
+			end
 		end
-		
-		regdest_wb <= rd;_E
-		regwrite_wb <= regwrite_EX;
-		regsel_wb <= regsel_EX;;
-		R_wb <= R;
-		imm20_wb <= imm20;
-		
-		if (GPIO_we) begin
-			io2_out <= readdata1;
-		end
-	end
-	
-	always_comb begin
-		PC_FETCH = (pcsrc_EX == 2'b00) ? PC_FETCH + 1'b1 :
-			   (pcsrc_EX == 2'b01) ? branch_addr_EX :
-			   (pcsrc_EX == 2'b10) ? jal_addr_EX :
-			   (pcsrc_EX == 2'b11) ? jalr_addr_EX :
-			  			 PC_FETCH + 1'b1;
 	end
 endmodule

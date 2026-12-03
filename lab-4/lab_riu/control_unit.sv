@@ -24,9 +24,15 @@ always_comb begin
 	regsel_EX  = 2'b00;
 	regwrite_EX = 1'b0;
 	GPIO_we    = 1'b0;
-
+	stall_FETCH = 1'b0;
+    	pcsrc_EX = 2'b00;
+	
+	if (stall_EX == 1'b1) begin
+		stall_FETCH = 1'b0;
+		regwrite_EX = 1'b0;
+	end
 	// r-type instruction
-	if (opcode == 7'h33) begin
+	else if (opcode == 7'h33) begin
 		alusrc_EX  = 1'b0;
 		regsel_EX = 2'b10;
 		regwrite_EX = 1'b1;
@@ -212,10 +218,6 @@ always_comb begin
 			regwrite_EX = 1'b0;
 		end
 	end
-
-	else beginaluop_EX
-		regwrite_EX = 1'b0;
-	end
 	
 	// b-type
 	else if (opcode == 7'h63) begin
@@ -223,48 +225,59 @@ always_comb begin
 			aluop_EX = 4'b0100;
 			if (R == 32'b0) begin
 				pcsrc_EX = 2'b01;
+				stall_FETCH = 1'b1;
 			end
-			
 		end
 		else if (funct3 == 1'h1) begin		// bne
 			aluop_EX = 4'b0100;
 			if (R != 32'b0) begin
 				pcsrc_EX = 2'b01;
+				stall_FETCH = 1'b1;
 			end
 		end
 		else if (funct3 == 1'h4) begin		// blt
 			aluop_EX = 4'b1100;
 			if (R == 32'b1) begin
 				pcsrc_EX = 2'b01;
+				stall_FETCH = 1'b1;
 			end
 		end
 		else if (funct3 == 1'h5) begin		// bge
 			aluop_EX = 4'b1100;
 			if (R == 32'b0) begin
 				pcsrc_EX = 2'b01;
+				stall_FETCH = 1'b1;
 			end
 		end
 		else if (funct3 == 1'h6) begin		// bltu
 			aluop_EX = 4'b1101;
 			if (R == 32'b1) begin
 				pcsrc_EX = 2'b01;
+				stall_FETCH = 1'b1;
 			end
 		end
 		else if (funct3 == 1'h7) begin		// bgeu
 			aluop_EX = 4'b1101;
 			if (R == 32'b0) begin
 				pcsrc_EX = 2'b01;
+				stall_FETCH = 1'b1;
 			end
 		end
 		
 	end
 	
-	// j-type (kinda)
+	// jumps
 	else if (opcode == 7'h6f) begin			// jal
-		
+		regsel_EX = 2'b11;
+		pcsrc_EX = 2'b10;
+		stall_FETCH = 1'b1;
+		regwrite_EX = 1'b1;
 	end
-	else if (opcode == 7'hc7) begin			// jalr
-	
+	else if (opcode == 7'h67) begin			// jalr
+		regsel_EX = 2'b11;
+		pcsrc_EX = 2'b11;
+		stall_FETCH = 1'b1;
+		regwrite_EX = 1'b1;
 	end
 end
 endmodule
