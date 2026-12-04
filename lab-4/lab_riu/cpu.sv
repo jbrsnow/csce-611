@@ -7,7 +7,7 @@ module cpu(
 );
 
 	logic [31:0] inst_ram [4095:0];
-	initial $readmemh("mow.txt", inst_ram);
+	initial $readmemh("sqrt.txt", inst_ram);
 	
 	logic [11:0] PC_FETCH;
 	logic [31:0] instruction_EX;
@@ -145,7 +145,7 @@ module cpu(
 	assign regsel_mux = (regsel_wb == 2'b00) ? GPIO_in :
 			    (regsel_wb == 2'b01) ? {imm20_wb, 12'b0} :
 			    (regsel_wb == 2'b10) ? R_wb :
-			    (regsel_wb == 2'b11) ? {20'b0, PC_EX + 12'b1} :
+			    (regsel_wb == 2'b11) ? {20'b0, PC_EX} :
 			    			   32'b0;
 	
 

@@ -221,42 +221,42 @@ always_comb begin
 	
 	// b-type
 	else if (opcode == 7'h63) begin
-		if (funct3 == 1'h0) begin		// beq
+		if (funct3 == 3'b000) begin		// beq
 			aluop_EX = 4'b0100;
 			if (R == 32'b0) begin
 				pcsrc_EX = 2'b01;
 				stall_FETCH = 1'b1;
 			end
 		end
-		else if (funct3 == 1'h1) begin		// bne
+		else if (funct3 == 3'b001) begin		// bne
 			aluop_EX = 4'b0100;
 			if (R != 32'b0) begin
 				pcsrc_EX = 2'b01;
 				stall_FETCH = 1'b1;
 			end
 		end
-		else if (funct3 == 1'h4) begin		// blt
+		else if (funct3 == 3'b100) begin		// blt
 			aluop_EX = 4'b1100;
 			if (R == 32'b1) begin
 				pcsrc_EX = 2'b01;
 				stall_FETCH = 1'b1;
 			end
 		end
-		else if (funct3 == 1'h5) begin		// bge
+		else if (funct3 == 3'b101) begin		// bge
 			aluop_EX = 4'b1100;
 			if (R == 32'b0) begin
 				pcsrc_EX = 2'b01;
 				stall_FETCH = 1'b1;
 			end
 		end
-		else if (funct3 == 1'h6) begin		// bltu
+		else if (funct3 == 3'b110) begin		// bltu
 			aluop_EX = 4'b1101;
 			if (R == 32'b1) begin
 				pcsrc_EX = 2'b01;
 				stall_FETCH = 1'b1;
 			end
 		end
-		else if (funct3 == 1'h7) begin		// bgeu
+		else if (funct3 == 3'b111) begin		// bgeu
 			aluop_EX = 4'b1101;
 			if (R == 32'b0) begin
 				pcsrc_EX = 2'b01;

@@ -1,5 +1,5 @@
 Analysis & Synthesis report for DE2_115
-Wed Dec  2 19:55:30 2026
+Thu Dec  3 20:43:16 2026
 Quartus Prime Version 18.1.0 Build 625 09/12/2018 SJ Standard Edition
 
 
@@ -13,25 +13,26 @@ Quartus Prime Version 18.1.0 Build 625 09/12/2018 SJ Standard Edition
   5. Analysis & Synthesis Source Files Read
   6. Analysis & Synthesis Resource Usage Summary
   7. Analysis & Synthesis Resource Utilization by Entity
-  8. Registers Removed During Synthesis
-  9. Removed Registers Triggering Further Register Optimizations
- 10. General Register Statistics
- 11. Inverted Register Statistics
- 12. Registers Added for RAM Pass-Through Logic
- 13. Multiplexer Restructuring Statistics (Restructuring Performed)
- 14. Source assignments for cpu:mycpu|regfile:reg_f|altsyncram:mem_rtl_0|altsyncram_mcc1:auto_generated
- 15. Source assignments for cpu:mycpu|regfile:reg_f|altsyncram:mem_rtl_1|altsyncram_mcc1:auto_generated
- 16. Parameter Settings for Inferred Entity Instance: cpu:mycpu|regfile:reg_f|altsyncram:mem_rtl_0
- 17. Parameter Settings for Inferred Entity Instance: cpu:mycpu|regfile:reg_f|altsyncram:mem_rtl_1
- 18. Parameter Settings for Inferred Entity Instance: cpu:mycpu|alu:alu_f|lpm_mult:Mult1
+  8. Analysis & Synthesis RAM Summary
+  9. Analysis & Synthesis DSP Block Usage Summary
+ 10. Registers Removed During Synthesis
+ 11. General Register Statistics
+ 12. Inverted Register Statistics
+ 13. Registers Added for RAM Pass-Through Logic
+ 14. Multiplexer Restructuring Statistics (Restructuring Performed)
+ 15. Source assignments for cpu:mycpu|regfile:reg_f|altsyncram:mem_rtl_0|altsyncram_mcc1:auto_generated
+ 16. Source assignments for cpu:mycpu|regfile:reg_f|altsyncram:mem_rtl_1|altsyncram_mcc1:auto_generated
+ 17. Parameter Settings for Inferred Entity Instance: cpu:mycpu|regfile:reg_f|altsyncram:mem_rtl_0
+ 18. Parameter Settings for Inferred Entity Instance: cpu:mycpu|regfile:reg_f|altsyncram:mem_rtl_1
  19. Parameter Settings for Inferred Entity Instance: cpu:mycpu|alu:alu_f|lpm_mult:Mult0
- 20. altsyncram Parameter Settings by Entity Instance
- 21. lpm_mult Parameter Settings by Entity Instance
- 22. Port Connectivity Checks: "cpu:mycpu|alu:alu_f"
- 23. Port Connectivity Checks: "cpu:mycpu|instruction_decoder:ins_d"
- 24. Post-Synthesis Netlist Statistics for Top Partition
- 25. Elapsed Time Per Partition
- 26. Analysis & Synthesis Messages
+ 20. Parameter Settings for Inferred Entity Instance: cpu:mycpu|alu:alu_f|lpm_mult:Mult1
+ 21. altsyncram Parameter Settings by Entity Instance
+ 22. lpm_mult Parameter Settings by Entity Instance
+ 23. Port Connectivity Checks: "cpu:mycpu|alu:alu_f"
+ 24. Port Connectivity Checks: "cpu:mycpu|instruction_decoder:ins_d"
+ 25. Post-Synthesis Netlist Statistics for Top Partition
+ 26. Elapsed Time Per Partition
+ 27. Analysis & Synthesis Messages
 
 
 
@@ -57,19 +58,19 @@ refer to the applicable agreement for further details.
 +--------------------------------------------------------------------------------------+
 ; Analysis & Synthesis Summary                                                         ;
 +------------------------------------+-------------------------------------------------+
-; Analysis & Synthesis Status        ; Successful - Wed Dec  2 19:55:30 2026           ;
+; Analysis & Synthesis Status        ; Successful - Thu Dec  3 20:43:16 2026           ;
 ; Quartus Prime Version              ; 18.1.0 Build 625 09/12/2018 SJ Standard Edition ;
 ; Revision Name                      ; DE2_115                                         ;
 ; Top-level Entity Name              ; top                                             ;
 ; Family                             ; Cyclone IV E                                    ;
-; Total logic elements               ; 59                                              ;
-;     Total combinational functions  ; 59                                              ;
-;     Dedicated logic registers      ; 51                                              ;
-; Total registers                    ; 51                                              ;
+; Total logic elements               ; 1,919                                           ;
+;     Total combinational functions  ; 1,865                                           ;
+;     Dedicated logic registers      ; 285                                             ;
+; Total registers                    ; 285                                             ;
 ; Total pins                         ; 108                                             ;
 ; Total virtual pins                 ; 0                                               ;
-; Total memory bits                  ; 0                                               ;
-; Embedded Multiplier 9-bit elements ; 0                                               ;
+; Total memory bits                  ; 2,048                                           ;
+; Embedded Multiplier 9-bit elements ; 16                                              ;
 ; Total PLLs                         ; 0                                               ;
 +------------------------------------+-------------------------------------------------+
 
@@ -173,7 +174,13 @@ refer to the applicable agreement for further details.
 ;                            ;             ;
 ; Usage by Processor         ; % Time Used ;
 ;     Processor 1            ; 100.0%      ;
-;     Processors 2-8         ;   0.0%      ;
+;     Processor 2            ;   0.0%      ;
+;     Processor 3            ;   0.0%      ;
+;     Processor 4            ;   0.0%      ;
+;     Processor 5            ;   0.0%      ;
+;     Processor 6            ;   0.0%      ;
+;     Processor 7            ;   0.0%      ;
+;     Processor 8            ;   0.0%      ;
 +----------------------------+-------------+
 
 
@@ -185,7 +192,7 @@ refer to the applicable agreement for further details.
 ; top.sv                           ; yes             ; User SystemVerilog HDL File        ; /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/top.sv                                  ;         ;
 ; hexdriver.sv                     ; yes             ; User SystemVerilog HDL File        ; /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/hexdriver.sv                            ;         ;
 ; cpu.sv                           ; yes             ; Auto-Found SystemVerilog HDL File  ; /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/cpu.sv                                  ;         ;
-; mow.txt                          ; yes             ; Auto-Found File                    ; /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/mow.txt                                 ;         ;
+; sqrt.txt                         ; yes             ; Auto-Found File                    ; /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/sqrt.txt                                ;         ;
 ; instruction_decoder.sv           ; yes             ; Auto-Found SystemVerilog HDL File  ; /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/instruction_decoder.sv                  ;         ;
 ; control_unit.sv                  ; yes             ; Auto-Found SystemVerilog HDL File  ; /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/control_unit.sv                         ;         ;
 ; regfile.sv                       ; yes             ; Auto-Found SystemVerilog HDL File  ; /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/regfile.sv                              ;         ;
@@ -205,251 +212,110 @@ refer to the applicable agreement for further details.
 ; multcore.inc                     ; yes             ; Megafunction                       ; /usr/local/3rdparty/altera/18.1/quartus/libraries/megafunctions/multcore.inc          ;         ;
 ; bypassff.inc                     ; yes             ; Megafunction                       ; /usr/local/3rdparty/altera/18.1/quartus/libraries/megafunctions/bypassff.inc          ;         ;
 ; altshift.inc                     ; yes             ; Megafunction                       ; /usr/local/3rdparty/altera/18.1/quartus/libraries/megafunctions/altshift.inc          ;         ;
-; db/mult_46t.tdf                  ; yes             ; Auto-Generated Megafunction        ; /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/db/mult_46t.tdf                         ;         ;
 ; db/mult_7dt.tdf                  ; yes             ; Auto-Generated Megafunction        ; /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/db/mult_7dt.tdf                         ;         ;
+; db/mult_46t.tdf                  ; yes             ; Auto-Generated Megafunction        ; /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/db/mult_46t.tdf                         ;         ;
 +----------------------------------+-----------------+------------------------------------+---------------------------------------------------------------------------------------+---------+
 
 
-+----------------------------------------------------------+
-; Analysis & Synthesis Resource Usage Summary              ;
-+---------------------------------------------+------------+
-; Resource                                    ; Usage      ;
-+---------------------------------------------+------------+
-; Estimated Total logic elements              ; 59         ;
-;                                             ;            ;
-; Total combinational functions               ; 59         ;
-; Logic element usage by number of LUT inputs ;            ;
-;     -- 4 input functions                    ; 8          ;
-;     -- 3 input functions                    ; 26         ;
-;     -- <=2 input functions                  ; 25         ;
-;                                             ;            ;
-; Logic elements by mode                      ;            ;
-;     -- normal mode                          ; 37         ;
-;     -- arithmetic mode                      ; 22         ;
-;                                             ;            ;
-; Total registers                             ; 51         ;
-;     -- Dedicated logic registers            ; 51         ;
-;     -- I/O registers                        ; 0          ;
-;                                             ;            ;
-; I/O pins                                    ; 108        ;
-;                                             ;            ;
-; Embedded Multiplier 9-bit elements          ; 0          ;
-;                                             ;            ;
-; Maximum fan-out node                        ; clkdiv[23] ;
-; Maximum fan-out                             ; 28         ;
-; Total fan-out                               ; 394        ;
-; Average fan-out                             ; 1.21       ;
-+---------------------------------------------+------------+
++--------------------------------------------------------------+
+; Analysis & Synthesis Resource Usage Summary                  ;
++---------------------------------------------+----------------+
+; Resource                                    ; Usage          ;
++---------------------------------------------+----------------+
+; Estimated Total logic elements              ; 1,919          ;
+;                                             ;                ;
+; Total combinational functions               ; 1865           ;
+; Logic element usage by number of LUT inputs ;                ;
+;     -- 4 input functions                    ; 1032           ;
+;     -- 3 input functions                    ; 576            ;
+;     -- <=2 input functions                  ; 257            ;
+;                                             ;                ;
+; Logic elements by mode                      ;                ;
+;     -- normal mode                          ; 1541           ;
+;     -- arithmetic mode                      ; 324            ;
+;                                             ;                ;
+; Total registers                             ; 285            ;
+;     -- Dedicated logic registers            ; 285            ;
+;     -- I/O registers                        ; 0              ;
+;                                             ;                ;
+; I/O pins                                    ; 108            ;
+; Total memory bits                           ; 2048           ;
+;                                             ;                ;
+; Embedded Multiplier 9-bit elements          ; 16             ;
+;                                             ;                ;
+; Maximum fan-out node                        ; CLOCK_50~input ;
+; Maximum fan-out                             ; 322            ;
+; Total fan-out                               ; 8270           ;
+; Average fan-out                             ; 3.38           ;
++---------------------------------------------+----------------+
 
 
-+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-; Analysis & Synthesis Resource Utilization by Entity                                                                                                                                                      ;
-+----------------------------+---------------------+---------------------------+-------------+--------------+---------+-----------+------+--------------+---------------------+-------------+--------------+
-; Compilation Hierarchy Node ; Combinational ALUTs ; Dedicated Logic Registers ; Memory Bits ; DSP Elements ; DSP 9x9 ; DSP 18x18 ; Pins ; Virtual Pins ; Full Hierarchy Name ; Entity Name ; Library Name ;
-+----------------------------+---------------------+---------------------------+-------------+--------------+---------+-----------+------+--------------+---------------------+-------------+--------------+
-; |top                       ; 59 (59)             ; 51 (51)                   ; 0           ; 0            ; 0       ; 0         ; 108  ; 0            ; |top                ; top         ; work         ;
-+----------------------------+---------------------+---------------------------+-------------+--------------+---------+-----------+------+--------------+---------------------+-------------+--------------+
++---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Resource Utilization by Entity                                                                                                                                                                                                                                         ;
++----------------------------------------------+---------------------+---------------------------+-------------+--------------+---------+-----------+------+--------------+----------------------------------------------------------------------------------+-----------------+--------------+
+; Compilation Hierarchy Node                   ; Combinational ALUTs ; Dedicated Logic Registers ; Memory Bits ; DSP Elements ; DSP 9x9 ; DSP 18x18 ; Pins ; Virtual Pins ; Full Hierarchy Name                                                              ; Entity Name     ; Library Name ;
++----------------------------------------------+---------------------+---------------------------+-------------+--------------+---------+-----------+------+--------------+----------------------------------------------------------------------------------+-----------------+--------------+
+; |top                                         ; 1865 (60)           ; 285 (51)                  ; 2048        ; 16           ; 0       ; 8         ; 108  ; 0            ; |top                                                                             ; top             ; work         ;
+;    |cpu:mycpu|                               ; 1749 (483)          ; 234 (148)                 ; 2048        ; 16           ; 0       ; 8         ; 0    ; 0            ; |top|cpu:mycpu                                                                   ; cpu             ; work         ;
+;       |alu:alu_f|                            ; 1078 (907)          ; 0 (0)                     ; 0           ; 16           ; 0       ; 8         ; 0    ; 0            ; |top|cpu:mycpu|alu:alu_f                                                         ; alu             ; work         ;
+;          |lpm_mult:Mult0|                    ; 79 (0)              ; 0 (0)                     ; 0           ; 8            ; 0       ; 4         ; 0    ; 0            ; |top|cpu:mycpu|alu:alu_f|lpm_mult:Mult0                                          ; lpm_mult        ; work         ;
+;             |mult_7dt:auto_generated|        ; 79 (79)             ; 0 (0)                     ; 0           ; 8            ; 0       ; 4         ; 0    ; 0            ; |top|cpu:mycpu|alu:alu_f|lpm_mult:Mult0|mult_7dt:auto_generated                  ; mult_7dt        ; work         ;
+;          |lpm_mult:Mult1|                    ; 92 (0)              ; 0 (0)                     ; 0           ; 8            ; 0       ; 4         ; 0    ; 0            ; |top|cpu:mycpu|alu:alu_f|lpm_mult:Mult1                                          ; lpm_mult        ; work         ;
+;             |mult_46t:auto_generated|        ; 92 (92)             ; 0 (0)                     ; 0           ; 8            ; 0       ; 4         ; 0    ; 0            ; |top|cpu:mycpu|alu:alu_f|lpm_mult:Mult1|mult_46t:auto_generated                  ; mult_46t        ; work         ;
+;       |control_unit:ctr_u|                   ; 77 (77)             ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top|cpu:mycpu|control_unit:ctr_u                                                ; control_unit    ; work         ;
+;       |regfile:reg_f|                        ; 111 (111)           ; 86 (86)                   ; 2048        ; 0            ; 0       ; 0         ; 0    ; 0            ; |top|cpu:mycpu|regfile:reg_f                                                     ; regfile         ; work         ;
+;          |altsyncram:mem_rtl_0|              ; 0 (0)               ; 0 (0)                     ; 1024        ; 0            ; 0       ; 0         ; 0    ; 0            ; |top|cpu:mycpu|regfile:reg_f|altsyncram:mem_rtl_0                                ; altsyncram      ; work         ;
+;             |altsyncram_mcc1:auto_generated| ; 0 (0)               ; 0 (0)                     ; 1024        ; 0            ; 0       ; 0         ; 0    ; 0            ; |top|cpu:mycpu|regfile:reg_f|altsyncram:mem_rtl_0|altsyncram_mcc1:auto_generated ; altsyncram_mcc1 ; work         ;
+;          |altsyncram:mem_rtl_1|              ; 0 (0)               ; 0 (0)                     ; 1024        ; 0            ; 0       ; 0         ; 0    ; 0            ; |top|cpu:mycpu|regfile:reg_f|altsyncram:mem_rtl_1                                ; altsyncram      ; work         ;
+;             |altsyncram_mcc1:auto_generated| ; 0 (0)               ; 0 (0)                     ; 1024        ; 0            ; 0       ; 0         ; 0    ; 0            ; |top|cpu:mycpu|regfile:reg_f|altsyncram:mem_rtl_1|altsyncram_mcc1:auto_generated ; altsyncram_mcc1 ; work         ;
+;    |hexdriver:five|                          ; 7 (7)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top|hexdriver:five                                                              ; hexdriver       ; work         ;
+;    |hexdriver:four|                          ; 7 (7)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top|hexdriver:four                                                              ; hexdriver       ; work         ;
+;    |hexdriver:one|                           ; 7 (7)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top|hexdriver:one                                                               ; hexdriver       ; work         ;
+;    |hexdriver:seven|                         ; 7 (7)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top|hexdriver:seven                                                             ; hexdriver       ; work         ;
+;    |hexdriver:six|                           ; 7 (7)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top|hexdriver:six                                                               ; hexdriver       ; work         ;
+;    |hexdriver:three|                         ; 7 (7)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top|hexdriver:three                                                             ; hexdriver       ; work         ;
+;    |hexdriver:two|                           ; 7 (7)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top|hexdriver:two                                                               ; hexdriver       ; work         ;
+;    |hexdriver:zero|                          ; 7 (7)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top|hexdriver:zero                                                              ; hexdriver       ; work         ;
++----------------------------------------------+---------------------+---------------------------+-------------+--------------+---------+-----------+------+--------------+----------------------------------------------------------------------------------+-----------------+--------------+
 Note: For table entries with two numbers listed, the numbers in parentheses indicate the number of resources of the given type used by the specific entity alone. The numbers listed outside of parentheses indicate the total resources of the given type used by the specific entity and all of its sub-entities in the hierarchy.
 
 
-+--------------------------------------------------------------------------------------------------------------+
-; Registers Removed During Synthesis                                                                           ;
-+----------------------------------------------------------------+---------------------------------------------+
-; Register name                                                  ; Reason for Removal                          ;
-+----------------------------------------------------------------+---------------------------------------------+
-; cpu:mycpu|instruction_EX[8]                                    ; Stuck at GND due to stuck port data_in      ;
-; cpu:mycpu|regdest_wb[1]                                        ; Stuck at GND due to stuck port data_in      ;
-; cpu:mycpu|regfile:reg_f|mem_rtl_0_bypass[3]                    ; Stuck at GND due to stuck port data_in      ;
-; cpu:mycpu|regfile:reg_f|mem_rtl_1_bypass[3]                    ; Stuck at GND due to stuck port data_in      ;
-; cpu:mycpu|imm20_wb[6,7]                                        ; Merged with cpu:mycpu|imm20_wb[4]           ;
-; cpu:mycpu|imm20_wb[15..19]                                     ; Merged with cpu:mycpu|imm20_wb[14]          ;
-; cpu:mycpu|instruction_EX[1]                                    ; Merged with cpu:mycpu|instruction_EX[0]     ;
-; cpu:mycpu|instruction_EX[6]                                    ; Merged with cpu:mycpu|instruction_EX[5]     ;
-; cpu:mycpu|instruction_EX[27..31]                               ; Merged with cpu:mycpu|instruction_EX[26]    ;
-; cpu:mycpu|instruction_EX[18,19]                                ; Merged with cpu:mycpu|instruction_EX[16]    ;
-; cpu:mycpu|io2_out[0..31]                                       ; Stuck at GND due to stuck port clock_enable ;
-; cpu:mycpu|regwrite_wb                                          ; Lost fanout                                 ;
-; cpu:mycpu|R_wb[0]                                              ; Lost fanout                                 ;
-; cpu:mycpu|regsel_wb[0,1]                                       ; Lost fanout                                 ;
-; cpu:mycpu|R_wb[1..11]                                          ; Lost fanout                                 ;
-; cpu:mycpu|imm20_wb[0]                                          ; Lost fanout                                 ;
-; cpu:mycpu|R_wb[12]                                             ; Lost fanout                                 ;
-; cpu:mycpu|imm20_wb[1]                                          ; Lost fanout                                 ;
-; cpu:mycpu|R_wb[13]                                             ; Lost fanout                                 ;
-; cpu:mycpu|imm20_wb[2]                                          ; Lost fanout                                 ;
-; cpu:mycpu|R_wb[14]                                             ; Lost fanout                                 ;
-; cpu:mycpu|imm20_wb[3]                                          ; Lost fanout                                 ;
-; cpu:mycpu|R_wb[15]                                             ; Lost fanout                                 ;
-; cpu:mycpu|imm20_wb[4]                                          ; Lost fanout                                 ;
-; cpu:mycpu|R_wb[16]                                             ; Lost fanout                                 ;
-; cpu:mycpu|imm20_wb[5]                                          ; Lost fanout                                 ;
-; cpu:mycpu|R_wb[17..19]                                         ; Lost fanout                                 ;
-; cpu:mycpu|imm20_wb[8]                                          ; Lost fanout                                 ;
-; cpu:mycpu|R_wb[20]                                             ; Lost fanout                                 ;
-; cpu:mycpu|imm20_wb[9]                                          ; Lost fanout                                 ;
-; cpu:mycpu|R_wb[21]                                             ; Lost fanout                                 ;
-; cpu:mycpu|imm20_wb[10]                                         ; Lost fanout                                 ;
-; cpu:mycpu|R_wb[22]                                             ; Lost fanout                                 ;
-; cpu:mycpu|imm20_wb[11]                                         ; Lost fanout                                 ;
-; cpu:mycpu|R_wb[23]                                             ; Lost fanout                                 ;
-; cpu:mycpu|imm20_wb[12]                                         ; Lost fanout                                 ;
-; cpu:mycpu|R_wb[24]                                             ; Lost fanout                                 ;
-; cpu:mycpu|imm20_wb[13]                                         ; Lost fanout                                 ;
-; cpu:mycpu|R_wb[25]                                             ; Lost fanout                                 ;
-; cpu:mycpu|imm20_wb[14]                                         ; Lost fanout                                 ;
-; cpu:mycpu|R_wb[26..31]                                         ; Lost fanout                                 ;
-; cpu:mycpu|regdest_wb[0,2..4]                                   ; Lost fanout                                 ;
-; cpu:mycpu|stall_EX                                             ; Lost fanout                                 ;
-; cpu:mycpu|instruction_EX[0,2..5,12..17,25,26]                  ; Lost fanout                                 ;
-; cpu:mycpu|regfile:reg_f|mem_rtl_0_bypass[0..2,4..10,42]        ; Lost fanout                                 ;
-; cpu:mycpu|regfile:reg_f|mem_rtl_1_bypass[15]                   ; Lost fanout                                 ;
-; cpu:mycpu|instruction_EX[20..24]                               ; Lost fanout                                 ;
-; cpu:mycpu|regfile:reg_f|mem_rtl_1_bypass[0..2,4..10,30]        ; Lost fanout                                 ;
-; cpu:mycpu|regfile:reg_f|mem_rtl_0_bypass[11..41]               ; Lost fanout                                 ;
-; cpu:mycpu|regfile:reg_f|mem_rtl_1_bypass[11..14,16..29,31..42] ; Lost fanout                                 ;
-; cpu:mycpu|PC_EX[0..11]                                         ; Lost fanout                                 ;
-; cpu:mycpu|instruction_EX[7,9..11]                              ; Lost fanout                                 ;
-; cpu:mycpu|PC_FETCH[0..11]                                      ; Lost fanout                                 ;
-; Total Number of Removed Registers = 235                        ;                                             ;
-+----------------------------------------------------------------+---------------------------------------------+
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis RAM Summary                                                                                                                                                           ;
++----------------------------------------------------------------------------------------+------+------------------+--------------+--------------+--------------+--------------+------+------+
+; Name                                                                                   ; Type ; Mode             ; Port A Depth ; Port A Width ; Port B Depth ; Port B Width ; Size ; MIF  ;
++----------------------------------------------------------------------------------------+------+------------------+--------------+--------------+--------------+--------------+------+------+
+; cpu:mycpu|regfile:reg_f|altsyncram:mem_rtl_0|altsyncram_mcc1:auto_generated|ALTSYNCRAM ; AUTO ; Simple Dual Port ; 32           ; 32           ; 32           ; 32           ; 1024 ; None ;
+; cpu:mycpu|regfile:reg_f|altsyncram:mem_rtl_1|altsyncram_mcc1:auto_generated|ALTSYNCRAM ; AUTO ; Simple Dual Port ; 32           ; 32           ; 32           ; 32           ; 1024 ; None ;
++----------------------------------------------------------------------------------------+------+------------------+--------------+--------------+--------------+--------------+------+------+
 
 
-+--------------------------------------------------------------------------------------------------------------------------------------------------------+
-; Removed Registers Triggering Further Register Optimizations                                                                                            ;
-+-----------------------------+--------------------------------+-----------------------------------------------------------------------------------------+
-; Register name               ; Reason for Removal             ; Registers Removed due to This Register                                                  ;
-+-----------------------------+--------------------------------+-----------------------------------------------------------------------------------------+
-; cpu:mycpu|instruction_EX[8] ; Stuck at GND                   ; cpu:mycpu|regdest_wb[1], cpu:mycpu|regfile:reg_f|mem_rtl_0_bypass[3],                   ;
-;                             ; due to stuck port data_in      ; cpu:mycpu|regfile:reg_f|mem_rtl_1_bypass[3], cpu:mycpu|io2_out[0],                      ;
-;                             ;                                ; cpu:mycpu|io2_out[1], cpu:mycpu|io2_out[4], cpu:mycpu|io2_out[5], cpu:mycpu|io2_out[6], ;
-;                             ;                                ; cpu:mycpu|io2_out[8], cpu:mycpu|io2_out[11], cpu:mycpu|io2_out[12],                     ;
-;                             ;                                ; cpu:mycpu|io2_out[15], cpu:mycpu|io2_out[16], cpu:mycpu|io2_out[18],                    ;
-;                             ;                                ; cpu:mycpu|io2_out[19], cpu:mycpu|io2_out[22], cpu:mycpu|io2_out[23],                    ;
-;                             ;                                ; cpu:mycpu|io2_out[27], cpu:mycpu|io2_out[31], cpu:mycpu|regwrite_wb,                    ;
-;                             ;                                ; cpu:mycpu|regsel_wb[0], cpu:mycpu|regsel_wb[1], cpu:mycpu|R_wb[2], cpu:mycpu|R_wb[3],   ;
-;                             ;                                ; cpu:mycpu|R_wb[4], cpu:mycpu|R_wb[5], cpu:mycpu|R_wb[6], cpu:mycpu|R_wb[7],             ;
-;                             ;                                ; cpu:mycpu|R_wb[8], cpu:mycpu|R_wb[9], cpu:mycpu|R_wb[11], cpu:mycpu|imm20_wb[0],        ;
-;                             ;                                ; cpu:mycpu|R_wb[12], cpu:mycpu|imm20_wb[1], cpu:mycpu|imm20_wb[2],                       ;
-;                             ;                                ; cpu:mycpu|imm20_wb[3], cpu:mycpu|R_wb[15], cpu:mycpu|imm20_wb[4], cpu:mycpu|R_wb[16],   ;
-;                             ;                                ; cpu:mycpu|imm20_wb[5], cpu:mycpu|R_wb[18], cpu:mycpu|R_wb[19], cpu:mycpu|imm20_wb[8],   ;
-;                             ;                                ; cpu:mycpu|R_wb[20], cpu:mycpu|imm20_wb[9], cpu:mycpu|imm20_wb[10], cpu:mycpu|R_wb[22],  ;
-;                             ;                                ; cpu:mycpu|imm20_wb[11], cpu:mycpu|R_wb[23], cpu:mycpu|imm20_wb[12], cpu:mycpu|R_wb[24], ;
-;                             ;                                ; cpu:mycpu|imm20_wb[13], cpu:mycpu|R_wb[25], cpu:mycpu|imm20_wb[14], cpu:mycpu|R_wb[26], ;
-;                             ;                                ; cpu:mycpu|R_wb[27], cpu:mycpu|R_wb[28], cpu:mycpu|R_wb[29], cpu:mycpu|R_wb[31],         ;
-;                             ;                                ; cpu:mycpu|regdest_wb[2], cpu:mycpu|regdest_wb[3], cpu:mycpu|regdest_wb[4],              ;
-;                             ;                                ; cpu:mycpu|stall_EX, cpu:mycpu|instruction_EX[0], cpu:mycpu|instruction_EX[2],           ;
-;                             ;                                ; cpu:mycpu|instruction_EX[3], cpu:mycpu|instruction_EX[4],                               ;
-;                             ;                                ; cpu:mycpu|instruction_EX[5], cpu:mycpu|instruction_EX[12],                              ;
-;                             ;                                ; cpu:mycpu|instruction_EX[13], cpu:mycpu|instruction_EX[14],                             ;
-;                             ;                                ; cpu:mycpu|instruction_EX[25], cpu:mycpu|instruction_EX[26],                             ;
-;                             ;                                ; cpu:mycpu|instruction_EX[15], cpu:mycpu|instruction_EX[16],                             ;
-;                             ;                                ; cpu:mycpu|instruction_EX[17], cpu:mycpu|regfile:reg_f|mem_rtl_0_bypass[42],             ;
-;                             ;                                ; cpu:mycpu|regfile:reg_f|mem_rtl_0_bypass[0],                                            ;
-;                             ;                                ; cpu:mycpu|regfile:reg_f|mem_rtl_0_bypass[1],                                            ;
-;                             ;                                ; cpu:mycpu|regfile:reg_f|mem_rtl_0_bypass[2],                                            ;
-;                             ;                                ; cpu:mycpu|regfile:reg_f|mem_rtl_0_bypass[4],                                            ;
-;                             ;                                ; cpu:mycpu|regfile:reg_f|mem_rtl_0_bypass[5],                                            ;
-;                             ;                                ; cpu:mycpu|regfile:reg_f|mem_rtl_0_bypass[6],                                            ;
-;                             ;                                ; cpu:mycpu|regfile:reg_f|mem_rtl_0_bypass[7],                                            ;
-;                             ;                                ; cpu:mycpu|regfile:reg_f|mem_rtl_0_bypass[8],                                            ;
-;                             ;                                ; cpu:mycpu|regfile:reg_f|mem_rtl_0_bypass[9],                                            ;
-;                             ;                                ; cpu:mycpu|regfile:reg_f|mem_rtl_0_bypass[10],                                           ;
-;                             ;                                ; cpu:mycpu|regfile:reg_f|mem_rtl_1_bypass[15], cpu:mycpu|instruction_EX[21],             ;
-;                             ;                                ; cpu:mycpu|instruction_EX[20], cpu:mycpu|instruction_EX[22],                             ;
-;                             ;                                ; cpu:mycpu|instruction_EX[23], cpu:mycpu|instruction_EX[24],                             ;
-;                             ;                                ; cpu:mycpu|regfile:reg_f|mem_rtl_1_bypass[0],                                            ;
-;                             ;                                ; cpu:mycpu|regfile:reg_f|mem_rtl_1_bypass[1],                                            ;
-;                             ;                                ; cpu:mycpu|regfile:reg_f|mem_rtl_1_bypass[2],                                            ;
-;                             ;                                ; cpu:mycpu|regfile:reg_f|mem_rtl_1_bypass[4],                                            ;
-;                             ;                                ; cpu:mycpu|regfile:reg_f|mem_rtl_1_bypass[5],                                            ;
-;                             ;                                ; cpu:mycpu|regfile:reg_f|mem_rtl_1_bypass[6],                                            ;
-;                             ;                                ; cpu:mycpu|regfile:reg_f|mem_rtl_1_bypass[7],                                            ;
-;                             ;                                ; cpu:mycpu|regfile:reg_f|mem_rtl_1_bypass[8],                                            ;
-;                             ;                                ; cpu:mycpu|regfile:reg_f|mem_rtl_1_bypass[9],                                            ;
-;                             ;                                ; cpu:mycpu|regfile:reg_f|mem_rtl_1_bypass[10],                                           ;
-;                             ;                                ; cpu:mycpu|regfile:reg_f|mem_rtl_1_bypass[30],                                           ;
-;                             ;                                ; cpu:mycpu|regfile:reg_f|mem_rtl_0_bypass[30],                                           ;
-;                             ;                                ; cpu:mycpu|regfile:reg_f|mem_rtl_0_bypass[11],                                           ;
-;                             ;                                ; cpu:mycpu|regfile:reg_f|mem_rtl_0_bypass[12],                                           ;
-;                             ;                                ; cpu:mycpu|regfile:reg_f|mem_rtl_0_bypass[13],                                           ;
-;                             ;                                ; cpu:mycpu|regfile:reg_f|mem_rtl_0_bypass[14],                                           ;
-;                             ;                                ; cpu:mycpu|regfile:reg_f|mem_rtl_0_bypass[15],                                           ;
-;                             ;                                ; cpu:mycpu|regfile:reg_f|mem_rtl_0_bypass[16],                                           ;
-;                             ;                                ; cpu:mycpu|regfile:reg_f|mem_rtl_0_bypass[17],                                           ;
-;                             ;                                ; cpu:mycpu|regfile:reg_f|mem_rtl_0_bypass[19],                                           ;
-;                             ;                                ; cpu:mycpu|regfile:reg_f|mem_rtl_0_bypass[20],                                           ;
-;                             ;                                ; cpu:mycpu|regfile:reg_f|mem_rtl_0_bypass[21],                                           ;
-;                             ;                                ; cpu:mycpu|regfile:reg_f|mem_rtl_0_bypass[22],                                           ;
-;                             ;                                ; cpu:mycpu|regfile:reg_f|mem_rtl_0_bypass[23],                                           ;
-;                             ;                                ; cpu:mycpu|regfile:reg_f|mem_rtl_0_bypass[24],                                           ;
-;                             ;                                ; cpu:mycpu|regfile:reg_f|mem_rtl_0_bypass[25],                                           ;
-;                             ;                                ; cpu:mycpu|regfile:reg_f|mem_rtl_0_bypass[26],                                           ;
-;                             ;                                ; cpu:mycpu|regfile:reg_f|mem_rtl_0_bypass[27],                                           ;
-;                             ;                                ; cpu:mycpu|regfile:reg_f|mem_rtl_0_bypass[29],                                           ;
-;                             ;                                ; cpu:mycpu|regfile:reg_f|mem_rtl_0_bypass[32],                                           ;
-;                             ;                                ; cpu:mycpu|regfile:reg_f|mem_rtl_0_bypass[33],                                           ;
-;                             ;                                ; cpu:mycpu|regfile:reg_f|mem_rtl_0_bypass[34],                                           ;
-;                             ;                                ; cpu:mycpu|regfile:reg_f|mem_rtl_0_bypass[35],                                           ;
-;                             ;                                ; cpu:mycpu|regfile:reg_f|mem_rtl_0_bypass[36],                                           ;
-;                             ;                                ; cpu:mycpu|regfile:reg_f|mem_rtl_0_bypass[37],                                           ;
-;                             ;                                ; cpu:mycpu|regfile:reg_f|mem_rtl_0_bypass[38],                                           ;
-;                             ;                                ; cpu:mycpu|regfile:reg_f|mem_rtl_0_bypass[39],                                           ;
-;                             ;                                ; cpu:mycpu|regfile:reg_f|mem_rtl_0_bypass[40],                                           ;
-;                             ;                                ; cpu:mycpu|regfile:reg_f|mem_rtl_1_bypass[11],                                           ;
-;                             ;                                ; cpu:mycpu|regfile:reg_f|mem_rtl_1_bypass[12],                                           ;
-;                             ;                                ; cpu:mycpu|regfile:reg_f|mem_rtl_1_bypass[13],                                           ;
-;                             ;                                ; cpu:mycpu|regfile:reg_f|mem_rtl_1_bypass[14],                                           ;
-;                             ;                                ; cpu:mycpu|regfile:reg_f|mem_rtl_1_bypass[16],                                           ;
-;                             ;                                ; cpu:mycpu|regfile:reg_f|mem_rtl_1_bypass[17],                                           ;
-;                             ;                                ; cpu:mycpu|regfile:reg_f|mem_rtl_1_bypass[18],                                           ;
-;                             ;                                ; cpu:mycpu|regfile:reg_f|mem_rtl_1_bypass[19],                                           ;
-;                             ;                                ; cpu:mycpu|regfile:reg_f|mem_rtl_1_bypass[20],                                           ;
-;                             ;                                ; cpu:mycpu|regfile:reg_f|mem_rtl_1_bypass[21],                                           ;
-;                             ;                                ; cpu:mycpu|regfile:reg_f|mem_rtl_1_bypass[22],                                           ;
-;                             ;                                ; cpu:mycpu|regfile:reg_f|mem_rtl_1_bypass[23],                                           ;
-;                             ;                                ; cpu:mycpu|regfile:reg_f|mem_rtl_1_bypass[24],                                           ;
-;                             ;                                ; cpu:mycpu|regfile:reg_f|mem_rtl_1_bypass[25],                                           ;
-;                             ;                                ; cpu:mycpu|regfile:reg_f|mem_rtl_1_bypass[26],                                           ;
-;                             ;                                ; cpu:mycpu|regfile:reg_f|mem_rtl_1_bypass[27],                                           ;
-;                             ;                                ; cpu:mycpu|regfile:reg_f|mem_rtl_1_bypass[28],                                           ;
-;                             ;                                ; cpu:mycpu|regfile:reg_f|mem_rtl_1_bypass[29],                                           ;
-;                             ;                                ; cpu:mycpu|regfile:reg_f|mem_rtl_1_bypass[31],                                           ;
-;                             ;                                ; cpu:mycpu|regfile:reg_f|mem_rtl_1_bypass[32],                                           ;
-;                             ;                                ; cpu:mycpu|regfile:reg_f|mem_rtl_1_bypass[33],                                           ;
-;                             ;                                ; cpu:mycpu|regfile:reg_f|mem_rtl_1_bypass[34],                                           ;
-;                             ;                                ; cpu:mycpu|regfile:reg_f|mem_rtl_1_bypass[35],                                           ;
-;                             ;                                ; cpu:mycpu|regfile:reg_f|mem_rtl_1_bypass[36],                                           ;
-;                             ;                                ; cpu:mycpu|regfile:reg_f|mem_rtl_1_bypass[37],                                           ;
-;                             ;                                ; cpu:mycpu|regfile:reg_f|mem_rtl_1_bypass[38],                                           ;
-;                             ;                                ; cpu:mycpu|regfile:reg_f|mem_rtl_1_bypass[39],                                           ;
-;                             ;                                ; cpu:mycpu|regfile:reg_f|mem_rtl_1_bypass[40],                                           ;
-;                             ;                                ; cpu:mycpu|regfile:reg_f|mem_rtl_1_bypass[41],                                           ;
-;                             ;                                ; cpu:mycpu|regfile:reg_f|mem_rtl_1_bypass[42], cpu:mycpu|PC_EX[0], cpu:mycpu|PC_EX[4],   ;
-;                             ;                                ; cpu:mycpu|PC_EX[5], cpu:mycpu|PC_EX[6], cpu:mycpu|PC_EX[8], cpu:mycpu|PC_EX[11],        ;
-;                             ;                                ; cpu:mycpu|instruction_EX[9], cpu:mycpu|instruction_EX[10],                              ;
-;                             ;                                ; cpu:mycpu|instruction_EX[11], cpu:mycpu|PC_FETCH[1], cpu:mycpu|PC_FETCH[2],             ;
-;                             ;                                ; cpu:mycpu|PC_FETCH[3], cpu:mycpu|PC_FETCH[4], cpu:mycpu|PC_FETCH[5],                    ;
-;                             ;                                ; cpu:mycpu|PC_FETCH[6], cpu:mycpu|PC_FETCH[7], cpu:mycpu|PC_FETCH[8],                    ;
-;                             ;                                ; cpu:mycpu|PC_FETCH[9], cpu:mycpu|PC_FETCH[10], cpu:mycpu|PC_FETCH[11],                  ;
-;                             ;                                ; cpu:mycpu|PC_FETCH[0]                                                                   ;
-; cpu:mycpu|io2_out[17]       ; Stuck at GND                   ; cpu:mycpu|R_wb[17], cpu:mycpu|regfile:reg_f|mem_rtl_0_bypass[28]                        ;
-;                             ; due to stuck port clock_enable ;                                                                                         ;
-; cpu:mycpu|io2_out[30]       ; Stuck at GND                   ; cpu:mycpu|R_wb[30], cpu:mycpu|regfile:reg_f|mem_rtl_0_bypass[41]                        ;
-;                             ; due to stuck port clock_enable ;                                                                                         ;
-; cpu:mycpu|io2_out[7]        ; Stuck at GND                   ; cpu:mycpu|regfile:reg_f|mem_rtl_0_bypass[18]                                            ;
-;                             ; due to stuck port clock_enable ;                                                                                         ;
-; cpu:mycpu|io2_out[10]       ; Stuck at GND                   ; cpu:mycpu|R_wb[10]                                                                      ;
-;                             ; due to stuck port clock_enable ;                                                                                         ;
-; cpu:mycpu|io2_out[13]       ; Stuck at GND                   ; cpu:mycpu|R_wb[13]                                                                      ;
-;                             ; due to stuck port clock_enable ;                                                                                         ;
-; cpu:mycpu|io2_out[14]       ; Stuck at GND                   ; cpu:mycpu|R_wb[14]                                                                      ;
-;                             ; due to stuck port clock_enable ;                                                                                         ;
-; cpu:mycpu|io2_out[20]       ; Stuck at GND                   ; cpu:mycpu|regfile:reg_f|mem_rtl_0_bypass[31]                                            ;
-;                             ; due to stuck port clock_enable ;                                                                                         ;
-; cpu:mycpu|io2_out[21]       ; Stuck at GND                   ; cpu:mycpu|R_wb[21]                                                                      ;
-;                             ; due to stuck port clock_enable ;                                                                                         ;
-; cpu:mycpu|regdest_wb[0]     ; Lost Fanouts                   ; cpu:mycpu|instruction_EX[7]                                                             ;
-+-----------------------------+--------------------------------+-----------------------------------------------------------------------------------------+
++-----------------------------------------------------+
+; Analysis & Synthesis DSP Block Usage Summary        ;
++---------------------------------------+-------------+
+; Statistic                             ; Number Used ;
++---------------------------------------+-------------+
+; Simple Multipliers (9-bit)            ; 0           ;
+; Simple Multipliers (18-bit)           ; 8           ;
+; Embedded Multiplier Blocks            ; --          ;
+; Embedded Multiplier 9-bit elements    ; 16          ;
+; Signed Embedded Multipliers           ; 1           ;
+; Unsigned Embedded Multipliers         ; 5           ;
+; Mixed Sign Embedded Multipliers       ; 2           ;
+; Variable Sign Embedded Multipliers    ; 0           ;
+; Dedicated Input Shift Register Chains ; 0           ;
++---------------------------------------+-------------+
+Note: number of Embedded Multiplier Blocks used is only available after a successful fit.
+
+
++---------------------------------------------------------------------------------+
+; Registers Removed During Synthesis                                              ;
++---------------------------------------+-----------------------------------------+
+; Register name                         ; Reason for Removal                      ;
++---------------------------------------+-----------------------------------------+
+; cpu:mycpu|instruction_EX[1]           ; Merged with cpu:mycpu|instruction_EX[0] ;
+; Total Number of Removed Registers = 1 ;                                         ;
++---------------------------------------+-----------------------------------------+
 
 
 +------------------------------------------------------+
@@ -457,12 +323,12 @@ Note: For table entries with two numbers listed, the numbers in parentheses indi
 +----------------------------------------------+-------+
 ; Statistic                                    ; Value ;
 +----------------------------------------------+-------+
-; Total registers                              ; 51    ;
-; Number of registers using Synchronous Clear  ; 0     ;
-; Number of registers using Synchronous Load   ; 0     ;
+; Total registers                              ; 285   ;
+; Number of registers using Synchronous Clear  ; 15    ;
+; Number of registers using Synchronous Load   ; 3     ;
 ; Number of registers using Asynchronous Clear ; 0     ;
 ; Number of registers using Asynchronous Load  ; 0     ;
-; Number of registers using Clock Enable       ; 0     ;
+; Number of registers using Clock Enable       ; 32    ;
 ; Number of registers using Preset             ; 0     ;
 +----------------------------------------------+-------+
 
@@ -576,22 +442,22 @@ Note: For table entries with two numbers listed, the numbers in parentheses indi
 +--------------------+-----------+---------------+----------------------+------------------------+------------+-----------------------------------------------+
 ; Multiplexer Inputs ; Bus Width ; Baseline Area ; Area if Restructured ; Saving if Restructured ; Registered ; Example Multiplexer Output                    ;
 +--------------------+-----------+---------------+----------------------+------------------------+------------+-----------------------------------------------+
-; 3:1                ; 11 bits   ; 22 LEs        ; 22 LEs               ; 0 LEs                  ; Yes        ; |top|cpu:mycpu|instruction_EX[14]             ;
-; 4:1                ; 14 bits   ; 28 LEs        ; 28 LEs               ; 0 LEs                  ; No         ; |top|cpu:mycpu|regsel_mux[28]                 ;
+; 3:1                ; 20 bits   ; 40 LEs        ; 40 LEs               ; 0 LEs                  ; Yes        ; |top|cpu:mycpu|instruction_EX[10]             ;
+; 4:1                ; 14 bits   ; 28 LEs        ; 28 LEs               ; 0 LEs                  ; No         ; |top|cpu:mycpu|regsel_mux[29]                 ;
 ; 4:1                ; 6 bits    ; 12 LEs        ; 12 LEs               ; 0 LEs                  ; No         ; |top|cpu:mycpu|regsel_mux[12]                 ;
-; 3:1                ; 2 bits    ; 4 LEs         ; 4 LEs                ; 0 LEs                  ; No         ; |top|cpu:mycpu|control_unit:ctr_u|aluop_EX[2] ;
+; 3:1                ; 2 bits    ; 4 LEs         ; 4 LEs                ; 0 LEs                  ; No         ; |top|cpu:mycpu|control_unit:ctr_u|aluop_EX[3] ;
 ; 3:1                ; 11 bits   ; 22 LEs        ; 22 LEs               ; 0 LEs                  ; No         ; |top|cpu:mycpu|instruction_EX                 ;
 ; 4:1                ; 3 bits    ; 6 LEs         ; 6 LEs                ; 0 LEs                  ; No         ; |top|cpu:mycpu|Add0                           ;
 ; 4:1                ; 12 bits   ; 24 LEs        ; 24 LEs               ; 0 LEs                  ; No         ; |top|cpu:mycpu|Add0                           ;
-; 5:1                ; 12 bits   ; 36 LEs        ; 24 LEs               ; 12 LEs                 ; No         ; |top|cpu:mycpu|regsel_mux[6]                  ;
+; 5:1                ; 12 bits   ; 36 LEs        ; 24 LEs               ; 12 LEs                 ; No         ; |top|cpu:mycpu|regsel_mux[3]                  ;
 ; 4:1                ; 2 bits    ; 4 LEs         ; 4 LEs                ; 0 LEs                  ; No         ; |top|cpu:mycpu|Add0                           ;
-; 4:1                ; 32 bits   ; 64 LEs        ; 64 LEs               ; 0 LEs                  ; No         ; |top|cpu:mycpu|regfile:reg_f|readdata1[31]    ;
-; 5:1                ; 32 bits   ; 96 LEs        ; 64 LEs               ; 32 LEs                 ; No         ; |top|cpu:mycpu|alu_mux[5]                     ;
-; 73:1               ; 7 bits    ; 336 LEs       ; 70 LEs               ; 266 LEs                ; No         ; |top|cpu:mycpu|alu:alu_f|R[19]                ;
-; 72:1               ; 8 bits    ; 384 LEs       ; 72 LEs               ; 312 LEs                ; No         ; |top|cpu:mycpu|alu:alu_f|R[15]                ;
-; 73:1               ; 4 bits    ; 192 LEs       ; 40 LEs               ; 152 LEs                ; No         ; |top|cpu:mycpu|alu:alu_f|R[4]                 ;
-; 74:1               ; 4 bits    ; 196 LEs       ; 40 LEs               ; 156 LEs                ; No         ; |top|cpu:mycpu|alu:alu_f|R[26]                ;
-; 74:1               ; 2 bits    ; 98 LEs        ; 20 LEs               ; 78 LEs                 ; No         ; |top|cpu:mycpu|alu:alu_f|R[2]                 ;
+; 4:1                ; 32 bits   ; 64 LEs        ; 64 LEs               ; 0 LEs                  ; No         ; |top|cpu:mycpu|regfile:reg_f|readdata1[6]     ;
+; 5:1                ; 32 bits   ; 96 LEs        ; 64 LEs               ; 32 LEs                 ; No         ; |top|cpu:mycpu|alu_mux[0]                     ;
+; 73:1               ; 7 bits    ; 336 LEs       ; 70 LEs               ; 266 LEs                ; No         ; |top|cpu:mycpu|alu:alu_f|R[17]                ;
+; 72:1               ; 8 bits    ; 384 LEs       ; 72 LEs               ; 312 LEs                ; No         ; |top|cpu:mycpu|alu:alu_f|R[14]                ;
+; 73:1               ; 4 bits    ; 192 LEs       ; 40 LEs               ; 152 LEs                ; No         ; |top|cpu:mycpu|alu:alu_f|R[7]                 ;
+; 74:1               ; 4 bits    ; 196 LEs       ; 40 LEs               ; 156 LEs                ; No         ; |top|cpu:mycpu|alu:alu_f|R[27]                ;
+; 74:1               ; 2 bits    ; 98 LEs        ; 20 LEs               ; 78 LEs                 ; No         ; |top|cpu:mycpu|alu:alu_f|R[3]                 ;
 ; 75:1               ; 2 bits    ; 100 LEs       ; 22 LEs               ; 78 LEs                 ; No         ; |top|cpu:mycpu|alu:alu_f|R[29]                ;
 +--------------------+-----------+---------------+----------------------+------------------------+------------+-----------------------------------------------+
 
@@ -737,41 +603,6 @@ Note: In order to hide this table in the UI and the text report file, please set
 
 
 +-------------------------------------------------------------------------------------+
-; Parameter Settings for Inferred Entity Instance: cpu:mycpu|alu:alu_f|lpm_mult:Mult1 ;
-+------------------------------------------------+--------------+---------------------+
-; Parameter Name                                 ; Value        ; Type                ;
-+------------------------------------------------+--------------+---------------------+
-; AUTO_CARRY_CHAINS                              ; ON           ; AUTO_CARRY          ;
-; IGNORE_CARRY_BUFFERS                           ; OFF          ; IGNORE_CARRY        ;
-; AUTO_CASCADE_CHAINS                            ; ON           ; AUTO_CASCADE        ;
-; IGNORE_CASCADE_BUFFERS                         ; OFF          ; IGNORE_CASCADE      ;
-; LPM_WIDTHA                                     ; 32           ; Untyped             ;
-; LPM_WIDTHB                                     ; 32           ; Untyped             ;
-; LPM_WIDTHP                                     ; 64           ; Untyped             ;
-; LPM_WIDTHR                                     ; 64           ; Untyped             ;
-; LPM_WIDTHS                                     ; 1            ; Untyped             ;
-; LPM_REPRESENTATION                             ; SIGNED       ; Untyped             ;
-; LPM_PIPELINE                                   ; 0            ; Untyped             ;
-; LATENCY                                        ; 0            ; Untyped             ;
-; INPUT_A_IS_CONSTANT                            ; NO           ; Untyped             ;
-; INPUT_B_IS_CONSTANT                            ; NO           ; Untyped             ;
-; USE_EAB                                        ; OFF          ; Untyped             ;
-; MAXIMIZE_SPEED                                 ; 5            ; Untyped             ;
-; DEVICE_FAMILY                                  ; Cyclone IV E ; Untyped             ;
-; CARRY_CHAIN                                    ; MANUAL       ; Untyped             ;
-; APEX20K_TECHNOLOGY_MAPPER                      ; LUT          ; TECH_MAPPER_APEX20K ;
-; DEDICATED_MULTIPLIER_CIRCUITRY                 ; AUTO         ; Untyped             ;
-; DEDICATED_MULTIPLIER_MIN_INPUT_WIDTH_FOR_AUTO  ; 0            ; Untyped             ;
-; DEDICATED_MULTIPLIER_MIN_OUTPUT_WIDTH_FOR_AUTO ; 0            ; Untyped             ;
-; CBXI_PARAMETER                                 ; mult_46t     ; Untyped             ;
-; INPUT_A_FIXED_VALUE                            ; Bx           ; Untyped             ;
-; INPUT_B_FIXED_VALUE                            ; Bx           ; Untyped             ;
-; USE_AHDL_IMPLEMENTATION                        ; OFF          ; Untyped             ;
-+------------------------------------------------+--------------+---------------------+
-Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
-
-
-+-------------------------------------------------------------------------------------+
 ; Parameter Settings for Inferred Entity Instance: cpu:mycpu|alu:alu_f|lpm_mult:Mult0 ;
 +------------------------------------------------+--------------+---------------------+
 ; Parameter Name                                 ; Value        ; Type                ;
@@ -799,6 +630,41 @@ Note: In order to hide this table in the UI and the text report file, please set
 ; DEDICATED_MULTIPLIER_MIN_INPUT_WIDTH_FOR_AUTO  ; 0            ; Untyped             ;
 ; DEDICATED_MULTIPLIER_MIN_OUTPUT_WIDTH_FOR_AUTO ; 0            ; Untyped             ;
 ; CBXI_PARAMETER                                 ; mult_7dt     ; Untyped             ;
+; INPUT_A_FIXED_VALUE                            ; Bx           ; Untyped             ;
+; INPUT_B_FIXED_VALUE                            ; Bx           ; Untyped             ;
+; USE_AHDL_IMPLEMENTATION                        ; OFF          ; Untyped             ;
++------------------------------------------------+--------------+---------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-------------------------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: cpu:mycpu|alu:alu_f|lpm_mult:Mult1 ;
++------------------------------------------------+--------------+---------------------+
+; Parameter Name                                 ; Value        ; Type                ;
++------------------------------------------------+--------------+---------------------+
+; AUTO_CARRY_CHAINS                              ; ON           ; AUTO_CARRY          ;
+; IGNORE_CARRY_BUFFERS                           ; OFF          ; IGNORE_CARRY        ;
+; AUTO_CASCADE_CHAINS                            ; ON           ; AUTO_CASCADE        ;
+; IGNORE_CASCADE_BUFFERS                         ; OFF          ; IGNORE_CASCADE      ;
+; LPM_WIDTHA                                     ; 32           ; Untyped             ;
+; LPM_WIDTHB                                     ; 32           ; Untyped             ;
+; LPM_WIDTHP                                     ; 64           ; Untyped             ;
+; LPM_WIDTHR                                     ; 64           ; Untyped             ;
+; LPM_WIDTHS                                     ; 1            ; Untyped             ;
+; LPM_REPRESENTATION                             ; SIGNED       ; Untyped             ;
+; LPM_PIPELINE                                   ; 0            ; Untyped             ;
+; LATENCY                                        ; 0            ; Untyped             ;
+; INPUT_A_IS_CONSTANT                            ; NO           ; Untyped             ;
+; INPUT_B_IS_CONSTANT                            ; NO           ; Untyped             ;
+; USE_EAB                                        ; OFF          ; Untyped             ;
+; MAXIMIZE_SPEED                                 ; 5            ; Untyped             ;
+; DEVICE_FAMILY                                  ; Cyclone IV E ; Untyped             ;
+; CARRY_CHAIN                                    ; MANUAL       ; Untyped             ;
+; APEX20K_TECHNOLOGY_MAPPER                      ; LUT          ; TECH_MAPPER_APEX20K ;
+; DEDICATED_MULTIPLIER_CIRCUITRY                 ; AUTO         ; Untyped             ;
+; DEDICATED_MULTIPLIER_MIN_INPUT_WIDTH_FOR_AUTO  ; 0            ; Untyped             ;
+; DEDICATED_MULTIPLIER_MIN_OUTPUT_WIDTH_FOR_AUTO ; 0            ; Untyped             ;
+; CBXI_PARAMETER                                 ; mult_46t     ; Untyped             ;
 ; INPUT_A_FIXED_VALUE                            ; Bx           ; Untyped             ;
 ; INPUT_B_FIXED_VALUE                            ; Bx           ; Untyped             ;
 ; USE_AHDL_IMPLEMENTATION                        ; OFF          ; Untyped             ;
@@ -843,22 +709,22 @@ Note: In order to hide this table in the UI and the text report file, please set
 ; Name                                  ; Value                              ;
 +---------------------------------------+------------------------------------+
 ; Number of entity instances            ; 2                                  ;
-; Entity Instance                       ; cpu:mycpu|alu:alu_f|lpm_mult:Mult1 ;
+; Entity Instance                       ; cpu:mycpu|alu:alu_f|lpm_mult:Mult0 ;
 ;     -- LPM_WIDTHA                     ; 32                                 ;
 ;     -- LPM_WIDTHB                     ; 32                                 ;
 ;     -- LPM_WIDTHP                     ; 64                                 ;
-;     -- LPM_REPRESENTATION             ; SIGNED                             ;
+;     -- LPM_REPRESENTATION             ; UNSIGNED                           ;
 ;     -- INPUT_A_IS_CONSTANT            ; NO                                 ;
 ;     -- INPUT_B_IS_CONSTANT            ; NO                                 ;
 ;     -- USE_EAB                        ; OFF                                ;
 ;     -- DEDICATED_MULTIPLIER_CIRCUITRY ; AUTO                               ;
 ;     -- INPUT_A_FIXED_VALUE            ; Bx                                 ;
 ;     -- INPUT_B_FIXED_VALUE            ; Bx                                 ;
-; Entity Instance                       ; cpu:mycpu|alu:alu_f|lpm_mult:Mult0 ;
+; Entity Instance                       ; cpu:mycpu|alu:alu_f|lpm_mult:Mult1 ;
 ;     -- LPM_WIDTHA                     ; 32                                 ;
 ;     -- LPM_WIDTHB                     ; 32                                 ;
 ;     -- LPM_WIDTHP                     ; 64                                 ;
-;     -- LPM_REPRESENTATION             ; UNSIGNED                           ;
+;     -- LPM_REPRESENTATION             ; SIGNED                             ;
 ;     -- INPUT_A_IS_CONSTANT            ; NO                                 ;
 ;     -- INPUT_B_IS_CONSTANT            ; NO                                 ;
 ;     -- USE_EAB                        ; OFF                                ;
@@ -895,21 +761,27 @@ Note: In order to hide this table in the UI and the text report file, please set
 ; Type                  ; Count                       ;
 +-----------------------+-----------------------------+
 ; boundary_port         ; 108                         ;
-; cycloneiii_ff         ; 51                          ;
-;     plain             ; 51                          ;
-; cycloneiii_lcell_comb ; 62                          ;
-;     arith             ; 22                          ;
-;         2 data inputs ; 21                          ;
-;         3 data inputs ; 1                           ;
-;     normal            ; 40                          ;
-;         0 data inputs ; 2                           ;
-;         1 data inputs ; 3                           ;
-;         2 data inputs ; 2                           ;
-;         3 data inputs ; 25                          ;
-;         4 data inputs ; 8                           ;
+; cycloneiii_ff         ; 285                         ;
+;     ENA               ; 32                          ;
+;     SCLR              ; 12                          ;
+;     SCLR SLD          ; 3                           ;
+;     plain             ; 238                         ;
+; cycloneiii_lcell_comb ; 1874                        ;
+;     arith             ; 324                         ;
+;         2 data inputs ; 59                          ;
+;         3 data inputs ; 265                         ;
+;     normal            ; 1550                        ;
+;         0 data inputs ; 3                           ;
+;         1 data inputs ; 12                          ;
+;         2 data inputs ; 192                         ;
+;         3 data inputs ; 311                         ;
+;         4 data inputs ; 1032                        ;
+; cycloneiii_mac_mult   ; 8                           ;
+; cycloneiii_mac_out    ; 8                           ;
+; cycloneiii_ram_block  ; 64                          ;
 ;                       ;                             ;
-; Max LUT depth         ; 5.00                        ;
-; Average LUT depth     ; 3.35                        ;
+; Max LUT depth         ; 26.10                       ;
+; Average LUT depth     ; 16.92                       ;
 +-----------------------+-----------------------------+
 
 
@@ -918,7 +790,7 @@ Note: In order to hide this table in the UI and the text report file, please set
 +----------------+--------------+
 ; Partition Name ; Elapsed Time ;
 +----------------+--------------+
-; Top            ; 00:00:01     ;
+; Top            ; 00:00:05     ;
 +----------------+--------------+
 
 
@@ -928,7 +800,7 @@ Note: In order to hide this table in the UI and the text report file, please set
 Info: *******************************************************************
 Info: Running Quartus Prime Analysis & Synthesis
     Info: Version 18.1.0 Build 625 09/12/2018 SJ Standard Edition
-    Info: Processing started: Wed Dec  2 19:55:20 2026
+    Info: Processing started: Thu Dec  3 20:43:03 2026
 Info: Command: quartus_map --read_settings_files=on --write_settings_files=off DE2_115 -c DE2_115
 Warning (18236): Number of processors has not been specified which may cause overloading on shared machines.  Set the global assignment NUM_PARALLEL_PROCESSORS in your QSF to an appropriate value for best performance.
 Info (20030): Parallel compilation is enabled and will use 8 of the 8 processors detected
@@ -942,7 +814,7 @@ Warning (10230): Verilog HDL assignment warning at top.sv(71): truncated value w
 Warning (12125): Using design file cpu.sv, which is not specified as a design file for the current project, but contains definitions for 1 design units and 1 entities in project
     Info (12023): Found entity 1: cpu File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/cpu.sv Line: 2
 Info (12128): Elaborating entity "cpu" for hierarchy "cpu:mycpu" File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/top.sv Line: 103
-Warning (10850): Verilog HDL warning at cpu.sv(10): number of words (14) in memory file does not match the number of elements in the address range [0:4095] File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/cpu.sv Line: 10
+Warning (10850): Verilog HDL warning at cpu.sv(10): number of words (87) in memory file does not match the number of elements in the address range [0:4095] File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/cpu.sv Line: 10
 Warning (10230): Verilog HDL assignment warning at cpu.sv(145): truncated value with size 44 to match size of target (32) File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/cpu.sv Line: 145
 Warning (10030): Net "inst_ram.data_a" at cpu.sv(9) has no driver or initial value, using a default initial value '0' File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/cpu.sv Line: 9
 Warning (10030): Net "inst_ram.waddr_a" at cpu.sv(9) has no driver or initial value, using a default initial value '0' File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/cpu.sv Line: 9
@@ -951,10 +823,6 @@ Warning (12125): Using design file instruction_decoder.sv, which is not specifie
     Info (12023): Found entity 1: instruction_decoder File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/instruction_decoder.sv Line: 2
 Info (12128): Elaborating entity "instruction_decoder" for hierarchy "cpu:mycpu|instruction_decoder:ins_d" File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/cpu.sv Line: 63
 Warning (10230): Verilog HDL assignment warning at instruction_decoder.sv(29): truncated value with size 21 to match size of target (20) File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/instruction_decoder.sv Line: 29
-Warning (10229): Verilog HDL Expression warning at control_unit.sv(238): truncated literal to match 1 bits File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/control_unit.sv Line: 238
-Warning (10229): Verilog HDL Expression warning at control_unit.sv(245): truncated literal to match 1 bits File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/control_unit.sv Line: 245
-Warning (10229): Verilog HDL Expression warning at control_unit.sv(252): truncated literal to match 1 bits File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/control_unit.sv Line: 252
-Warning (10229): Verilog HDL Expression warning at control_unit.sv(259): truncated literal to match 1 bits File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/control_unit.sv Line: 259
 Warning (12125): Using design file control_unit.sv, which is not specified as a design file for the current project, but contains definitions for 1 design units and 1 entities in project
     Info (12023): Found entity 1: control_unit File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/control_unit.sv Line: 2
 Info (12128): Elaborating entity "control_unit" for hierarchy "cpu:mycpu|control_unit:ctr_u" File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/cpu.sv Line: 99
@@ -1001,8 +869,8 @@ Info (19000): Inferred 2 megafunctions from design logic
         Info (286033): Parameter INDATA_ACLR_A set to NONE
         Info (286033): Parameter WRCONTROL_ACLR_A set to NONE
 Info (278001): Inferred 2 megafunctions from design logic
-    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "cpu:mycpu|alu:alu_f|Mult1" File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/alu.sv Line: 22
     Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "cpu:mycpu|alu:alu_f|Mult0" File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/alu.sv Line: 21
+    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "cpu:mycpu|alu:alu_f|Mult1" File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/alu.sv Line: 22
 Info (12130): Elaborated megafunction instantiation "cpu:mycpu|regfile:reg_f|altsyncram:mem_rtl_0"
 Info (12133): Instantiated megafunction "cpu:mycpu|regfile:reg_f|altsyncram:mem_rtl_0" with the following parameter:
     Info (12134): Parameter "OPERATION_MODE" = "DUAL_PORT"
@@ -1021,19 +889,6 @@ Info (12133): Instantiated megafunction "cpu:mycpu|regfile:reg_f|altsyncram:mem_
     Info (12134): Parameter "WRCONTROL_ACLR_A" = "NONE"
 Info (12021): Found 1 design units, including 1 entities, in source file db/altsyncram_mcc1.tdf
     Info (12023): Found entity 1: altsyncram_mcc1 File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/db/altsyncram_mcc1.tdf Line: 27
-Info (12130): Elaborated megafunction instantiation "cpu:mycpu|alu:alu_f|lpm_mult:Mult1" File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/alu.sv Line: 22
-Info (12133): Instantiated megafunction "cpu:mycpu|alu:alu_f|lpm_mult:Mult1" with the following parameter: File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/alu.sv Line: 22
-    Info (12134): Parameter "LPM_WIDTHA" = "32"
-    Info (12134): Parameter "LPM_WIDTHB" = "32"
-    Info (12134): Parameter "LPM_WIDTHP" = "64"
-    Info (12134): Parameter "LPM_WIDTHR" = "64"
-    Info (12134): Parameter "LPM_WIDTHS" = "1"
-    Info (12134): Parameter "LPM_REPRESENTATION" = "SIGNED"
-    Info (12134): Parameter "INPUT_A_IS_CONSTANT" = "NO"
-    Info (12134): Parameter "INPUT_B_IS_CONSTANT" = "NO"
-    Info (12134): Parameter "MAXIMIZE_SPEED" = "5"
-Info (12021): Found 1 design units, including 1 entities, in source file db/mult_46t.tdf
-    Info (12023): Found entity 1: mult_46t File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/db/mult_46t.tdf Line: 30
 Info (12130): Elaborated megafunction instantiation "cpu:mycpu|alu:alu_f|lpm_mult:Mult0" File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/alu.sv Line: 21
 Info (12133): Instantiated megafunction "cpu:mycpu|alu:alu_f|lpm_mult:Mult0" with the following parameter: File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/alu.sv Line: 21
     Info (12134): Parameter "LPM_WIDTHA" = "32"
@@ -1047,185 +902,43 @@ Info (12133): Instantiated megafunction "cpu:mycpu|alu:alu_f|lpm_mult:Mult0" wit
     Info (12134): Parameter "MAXIMIZE_SPEED" = "5"
 Info (12021): Found 1 design units, including 1 entities, in source file db/mult_7dt.tdf
     Info (12023): Found entity 1: mult_7dt File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/db/mult_7dt.tdf Line: 30
-Warning (14284): Synthesized away the following node(s):
-    Warning (14285): Synthesized away the following RAM node(s):
-        Warning (14320): Synthesized away node "cpu:mycpu|regfile:reg_f|altsyncram:mem_rtl_1|altsyncram_mcc1:auto_generated|ram_block1a0" File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/db/altsyncram_mcc1.tdf Line: 37
-        Warning (14320): Synthesized away node "cpu:mycpu|regfile:reg_f|altsyncram:mem_rtl_1|altsyncram_mcc1:auto_generated|ram_block1a1" File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/db/altsyncram_mcc1.tdf Line: 65
-        Warning (14320): Synthesized away node "cpu:mycpu|regfile:reg_f|altsyncram:mem_rtl_1|altsyncram_mcc1:auto_generated|ram_block1a2" File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/db/altsyncram_mcc1.tdf Line: 93
-        Warning (14320): Synthesized away node "cpu:mycpu|regfile:reg_f|altsyncram:mem_rtl_1|altsyncram_mcc1:auto_generated|ram_block1a3" File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/db/altsyncram_mcc1.tdf Line: 121
-        Warning (14320): Synthesized away node "cpu:mycpu|regfile:reg_f|altsyncram:mem_rtl_1|altsyncram_mcc1:auto_generated|ram_block1a4" File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/db/altsyncram_mcc1.tdf Line: 149
-        Warning (14320): Synthesized away node "cpu:mycpu|regfile:reg_f|altsyncram:mem_rtl_1|altsyncram_mcc1:auto_generated|ram_block1a5" File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/db/altsyncram_mcc1.tdf Line: 177
-        Warning (14320): Synthesized away node "cpu:mycpu|regfile:reg_f|altsyncram:mem_rtl_1|altsyncram_mcc1:auto_generated|ram_block1a6" File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/db/altsyncram_mcc1.tdf Line: 205
-        Warning (14320): Synthesized away node "cpu:mycpu|regfile:reg_f|altsyncram:mem_rtl_1|altsyncram_mcc1:auto_generated|ram_block1a7" File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/db/altsyncram_mcc1.tdf Line: 233
-        Warning (14320): Synthesized away node "cpu:mycpu|regfile:reg_f|altsyncram:mem_rtl_1|altsyncram_mcc1:auto_generated|ram_block1a8" File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/db/altsyncram_mcc1.tdf Line: 261
-        Warning (14320): Synthesized away node "cpu:mycpu|regfile:reg_f|altsyncram:mem_rtl_1|altsyncram_mcc1:auto_generated|ram_block1a9" File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/db/altsyncram_mcc1.tdf Line: 289
-        Warning (14320): Synthesized away node "cpu:mycpu|regfile:reg_f|altsyncram:mem_rtl_1|altsyncram_mcc1:auto_generated|ram_block1a10" File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/db/altsyncram_mcc1.tdf Line: 317
-        Warning (14320): Synthesized away node "cpu:mycpu|regfile:reg_f|altsyncram:mem_rtl_1|altsyncram_mcc1:auto_generated|ram_block1a11" File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/db/altsyncram_mcc1.tdf Line: 345
-        Warning (14320): Synthesized away node "cpu:mycpu|regfile:reg_f|altsyncram:mem_rtl_1|altsyncram_mcc1:auto_generated|ram_block1a12" File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/db/altsyncram_mcc1.tdf Line: 373
-        Warning (14320): Synthesized away node "cpu:mycpu|regfile:reg_f|altsyncram:mem_rtl_1|altsyncram_mcc1:auto_generated|ram_block1a13" File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/db/altsyncram_mcc1.tdf Line: 401
-        Warning (14320): Synthesized away node "cpu:mycpu|regfile:reg_f|altsyncram:mem_rtl_1|altsyncram_mcc1:auto_generated|ram_block1a14" File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/db/altsyncram_mcc1.tdf Line: 429
-        Warning (14320): Synthesized away node "cpu:mycpu|regfile:reg_f|altsyncram:mem_rtl_1|altsyncram_mcc1:auto_generated|ram_block1a15" File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/db/altsyncram_mcc1.tdf Line: 457
-        Warning (14320): Synthesized away node "cpu:mycpu|regfile:reg_f|altsyncram:mem_rtl_1|altsyncram_mcc1:auto_generated|ram_block1a16" File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/db/altsyncram_mcc1.tdf Line: 485
-        Warning (14320): Synthesized away node "cpu:mycpu|regfile:reg_f|altsyncram:mem_rtl_1|altsyncram_mcc1:auto_generated|ram_block1a17" File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/db/altsyncram_mcc1.tdf Line: 513
-        Warning (14320): Synthesized away node "cpu:mycpu|regfile:reg_f|altsyncram:mem_rtl_1|altsyncram_mcc1:auto_generated|ram_block1a18" File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/db/altsyncram_mcc1.tdf Line: 541
-        Warning (14320): Synthesized away node "cpu:mycpu|regfile:reg_f|altsyncram:mem_rtl_1|altsyncram_mcc1:auto_generated|ram_block1a19" File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/db/altsyncram_mcc1.tdf Line: 569
-        Warning (14320): Synthesized away node "cpu:mycpu|regfile:reg_f|altsyncram:mem_rtl_1|altsyncram_mcc1:auto_generated|ram_block1a20" File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/db/altsyncram_mcc1.tdf Line: 597
-        Warning (14320): Synthesized away node "cpu:mycpu|regfile:reg_f|altsyncram:mem_rtl_1|altsyncram_mcc1:auto_generated|ram_block1a21" File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/db/altsyncram_mcc1.tdf Line: 625
-        Warning (14320): Synthesized away node "cpu:mycpu|regfile:reg_f|altsyncram:mem_rtl_1|altsyncram_mcc1:auto_generated|ram_block1a22" File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/db/altsyncram_mcc1.tdf Line: 653
-        Warning (14320): Synthesized away node "cpu:mycpu|regfile:reg_f|altsyncram:mem_rtl_1|altsyncram_mcc1:auto_generated|ram_block1a23" File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/db/altsyncram_mcc1.tdf Line: 681
-        Warning (14320): Synthesized away node "cpu:mycpu|regfile:reg_f|altsyncram:mem_rtl_1|altsyncram_mcc1:auto_generated|ram_block1a24" File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/db/altsyncram_mcc1.tdf Line: 709
-        Warning (14320): Synthesized away node "cpu:mycpu|regfile:reg_f|altsyncram:mem_rtl_1|altsyncram_mcc1:auto_generated|ram_block1a25" File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/db/altsyncram_mcc1.tdf Line: 737
-        Warning (14320): Synthesized away node "cpu:mycpu|regfile:reg_f|altsyncram:mem_rtl_1|altsyncram_mcc1:auto_generated|ram_block1a26" File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/db/altsyncram_mcc1.tdf Line: 765
-        Warning (14320): Synthesized away node "cpu:mycpu|regfile:reg_f|altsyncram:mem_rtl_1|altsyncram_mcc1:auto_generated|ram_block1a27" File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/db/altsyncram_mcc1.tdf Line: 793
-        Warning (14320): Synthesized away node "cpu:mycpu|regfile:reg_f|altsyncram:mem_rtl_1|altsyncram_mcc1:auto_generated|ram_block1a28" File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/db/altsyncram_mcc1.tdf Line: 821
-        Warning (14320): Synthesized away node "cpu:mycpu|regfile:reg_f|altsyncram:mem_rtl_1|altsyncram_mcc1:auto_generated|ram_block1a29" File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/db/altsyncram_mcc1.tdf Line: 849
-        Warning (14320): Synthesized away node "cpu:mycpu|regfile:reg_f|altsyncram:mem_rtl_1|altsyncram_mcc1:auto_generated|ram_block1a30" File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/db/altsyncram_mcc1.tdf Line: 877
-        Warning (14320): Synthesized away node "cpu:mycpu|regfile:reg_f|altsyncram:mem_rtl_1|altsyncram_mcc1:auto_generated|ram_block1a31" File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/db/altsyncram_mcc1.tdf Line: 905
-        Warning (14320): Synthesized away node "cpu:mycpu|regfile:reg_f|altsyncram:mem_rtl_0|altsyncram_mcc1:auto_generated|ram_block1a0" File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/db/altsyncram_mcc1.tdf Line: 37
-        Warning (14320): Synthesized away node "cpu:mycpu|regfile:reg_f|altsyncram:mem_rtl_0|altsyncram_mcc1:auto_generated|ram_block1a1" File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/db/altsyncram_mcc1.tdf Line: 65
-        Warning (14320): Synthesized away node "cpu:mycpu|regfile:reg_f|altsyncram:mem_rtl_0|altsyncram_mcc1:auto_generated|ram_block1a2" File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/db/altsyncram_mcc1.tdf Line: 93
-        Warning (14320): Synthesized away node "cpu:mycpu|regfile:reg_f|altsyncram:mem_rtl_0|altsyncram_mcc1:auto_generated|ram_block1a3" File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/db/altsyncram_mcc1.tdf Line: 121
-        Warning (14320): Synthesized away node "cpu:mycpu|regfile:reg_f|altsyncram:mem_rtl_0|altsyncram_mcc1:auto_generated|ram_block1a4" File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/db/altsyncram_mcc1.tdf Line: 149
-        Warning (14320): Synthesized away node "cpu:mycpu|regfile:reg_f|altsyncram:mem_rtl_0|altsyncram_mcc1:auto_generated|ram_block1a5" File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/db/altsyncram_mcc1.tdf Line: 177
-        Warning (14320): Synthesized away node "cpu:mycpu|regfile:reg_f|altsyncram:mem_rtl_0|altsyncram_mcc1:auto_generated|ram_block1a6" File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/db/altsyncram_mcc1.tdf Line: 205
-        Warning (14320): Synthesized away node "cpu:mycpu|regfile:reg_f|altsyncram:mem_rtl_0|altsyncram_mcc1:auto_generated|ram_block1a7" File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/db/altsyncram_mcc1.tdf Line: 233
-        Warning (14320): Synthesized away node "cpu:mycpu|regfile:reg_f|altsyncram:mem_rtl_0|altsyncram_mcc1:auto_generated|ram_block1a8" File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/db/altsyncram_mcc1.tdf Line: 261
-        Warning (14320): Synthesized away node "cpu:mycpu|regfile:reg_f|altsyncram:mem_rtl_0|altsyncram_mcc1:auto_generated|ram_block1a9" File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/db/altsyncram_mcc1.tdf Line: 289
-        Warning (14320): Synthesized away node "cpu:mycpu|regfile:reg_f|altsyncram:mem_rtl_0|altsyncram_mcc1:auto_generated|ram_block1a10" File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/db/altsyncram_mcc1.tdf Line: 317
-        Warning (14320): Synthesized away node "cpu:mycpu|regfile:reg_f|altsyncram:mem_rtl_0|altsyncram_mcc1:auto_generated|ram_block1a11" File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/db/altsyncram_mcc1.tdf Line: 345
-        Warning (14320): Synthesized away node "cpu:mycpu|regfile:reg_f|altsyncram:mem_rtl_0|altsyncram_mcc1:auto_generated|ram_block1a12" File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/db/altsyncram_mcc1.tdf Line: 373
-        Warning (14320): Synthesized away node "cpu:mycpu|regfile:reg_f|altsyncram:mem_rtl_0|altsyncram_mcc1:auto_generated|ram_block1a13" File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/db/altsyncram_mcc1.tdf Line: 401
-        Warning (14320): Synthesized away node "cpu:mycpu|regfile:reg_f|altsyncram:mem_rtl_0|altsyncram_mcc1:auto_generated|ram_block1a14" File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/db/altsyncram_mcc1.tdf Line: 429
-        Warning (14320): Synthesized away node "cpu:mycpu|regfile:reg_f|altsyncram:mem_rtl_0|altsyncram_mcc1:auto_generated|ram_block1a15" File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/db/altsyncram_mcc1.tdf Line: 457
-        Warning (14320): Synthesized away node "cpu:mycpu|regfile:reg_f|altsyncram:mem_rtl_0|altsyncram_mcc1:auto_generated|ram_block1a16" File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/db/altsyncram_mcc1.tdf Line: 485
-        Warning (14320): Synthesized away node "cpu:mycpu|regfile:reg_f|altsyncram:mem_rtl_0|altsyncram_mcc1:auto_generated|ram_block1a17" File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/db/altsyncram_mcc1.tdf Line: 513
-        Warning (14320): Synthesized away node "cpu:mycpu|regfile:reg_f|altsyncram:mem_rtl_0|altsyncram_mcc1:auto_generated|ram_block1a18" File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/db/altsyncram_mcc1.tdf Line: 541
-        Warning (14320): Synthesized away node "cpu:mycpu|regfile:reg_f|altsyncram:mem_rtl_0|altsyncram_mcc1:auto_generated|ram_block1a19" File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/db/altsyncram_mcc1.tdf Line: 569
-        Warning (14320): Synthesized away node "cpu:mycpu|regfile:reg_f|altsyncram:mem_rtl_0|altsyncram_mcc1:auto_generated|ram_block1a20" File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/db/altsyncram_mcc1.tdf Line: 597
-        Warning (14320): Synthesized away node "cpu:mycpu|regfile:reg_f|altsyncram:mem_rtl_0|altsyncram_mcc1:auto_generated|ram_block1a21" File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/db/altsyncram_mcc1.tdf Line: 625
-        Warning (14320): Synthesized away node "cpu:mycpu|regfile:reg_f|altsyncram:mem_rtl_0|altsyncram_mcc1:auto_generated|ram_block1a22" File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/db/altsyncram_mcc1.tdf Line: 653
-        Warning (14320): Synthesized away node "cpu:mycpu|regfile:reg_f|altsyncram:mem_rtl_0|altsyncram_mcc1:auto_generated|ram_block1a23" File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/db/altsyncram_mcc1.tdf Line: 681
-        Warning (14320): Synthesized away node "cpu:mycpu|regfile:reg_f|altsyncram:mem_rtl_0|altsyncram_mcc1:auto_generated|ram_block1a24" File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/db/altsyncram_mcc1.tdf Line: 709
-        Warning (14320): Synthesized away node "cpu:mycpu|regfile:reg_f|altsyncram:mem_rtl_0|altsyncram_mcc1:auto_generated|ram_block1a25" File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/db/altsyncram_mcc1.tdf Line: 737
-        Warning (14320): Synthesized away node "cpu:mycpu|regfile:reg_f|altsyncram:mem_rtl_0|altsyncram_mcc1:auto_generated|ram_block1a26" File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/db/altsyncram_mcc1.tdf Line: 765
-        Warning (14320): Synthesized away node "cpu:mycpu|regfile:reg_f|altsyncram:mem_rtl_0|altsyncram_mcc1:auto_generated|ram_block1a27" File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/db/altsyncram_mcc1.tdf Line: 793
-        Warning (14320): Synthesized away node "cpu:mycpu|regfile:reg_f|altsyncram:mem_rtl_0|altsyncram_mcc1:auto_generated|ram_block1a28" File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/db/altsyncram_mcc1.tdf Line: 821
-        Warning (14320): Synthesized away node "cpu:mycpu|regfile:reg_f|altsyncram:mem_rtl_0|altsyncram_mcc1:auto_generated|ram_block1a29" File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/db/altsyncram_mcc1.tdf Line: 849
-        Warning (14320): Synthesized away node "cpu:mycpu|regfile:reg_f|altsyncram:mem_rtl_0|altsyncram_mcc1:auto_generated|ram_block1a30" File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/db/altsyncram_mcc1.tdf Line: 877
-        Warning (14320): Synthesized away node "cpu:mycpu|regfile:reg_f|altsyncram:mem_rtl_0|altsyncram_mcc1:auto_generated|ram_block1a31" File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/db/altsyncram_mcc1.tdf Line: 905
-    Warning (14285): Synthesized away the following DSP element node(s):
-        Warning (14320): Synthesized away node "cpu:mycpu|alu:alu_f|lpm_mult:Mult0|mult_7dt:auto_generated|mac_mult1" File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/db/mult_7dt.tdf Line: 39
-        Warning (14320): Synthesized away node "cpu:mycpu|alu:alu_f|lpm_mult:Mult0|mult_7dt:auto_generated|mac_mult3" File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/db/mult_7dt.tdf Line: 48
-        Warning (14320): Synthesized away node "cpu:mycpu|alu:alu_f|lpm_mult:Mult0|mult_7dt:auto_generated|mac_mult5" File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/db/mult_7dt.tdf Line: 57
-        Warning (14320): Synthesized away node "cpu:mycpu|alu:alu_f|lpm_mult:Mult0|mult_7dt:auto_generated|mac_mult7" File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/db/mult_7dt.tdf Line: 66
-        Warning (14320): Synthesized away node "cpu:mycpu|alu:alu_f|lpm_mult:Mult0|mult_7dt:auto_generated|w513w[0]" File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/db/mult_7dt.tdf Line: 75
-        Warning (14320): Synthesized away node "cpu:mycpu|alu:alu_f|lpm_mult:Mult0|mult_7dt:auto_generated|mac_out4" File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/db/mult_7dt.tdf Line: 80
-        Warning (14320): Synthesized away node "cpu:mycpu|alu:alu_f|lpm_mult:Mult0|mult_7dt:auto_generated|mac_out6" File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/db/mult_7dt.tdf Line: 85
-        Warning (14320): Synthesized away node "cpu:mycpu|alu:alu_f|lpm_mult:Mult0|mult_7dt:auto_generated|mac_out8" File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/db/mult_7dt.tdf Line: 90
-        Warning (14320): Synthesized away node "cpu:mycpu|alu:alu_f|lpm_mult:Mult1|mult_46t:auto_generated|mac_mult1" File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/db/mult_46t.tdf Line: 39
-        Warning (14320): Synthesized away node "cpu:mycpu|alu:alu_f|lpm_mult:Mult1|mult_46t:auto_generated|mac_mult3" File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/db/mult_46t.tdf Line: 48
-        Warning (14320): Synthesized away node "cpu:mycpu|alu:alu_f|lpm_mult:Mult1|mult_46t:auto_generated|mac_mult5" File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/db/mult_46t.tdf Line: 57
-        Warning (14320): Synthesized away node "cpu:mycpu|alu:alu_f|lpm_mult:Mult1|mult_46t:auto_generated|mac_mult7" File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/db/mult_46t.tdf Line: 66
-        Warning (14320): Synthesized away node "cpu:mycpu|alu:alu_f|lpm_mult:Mult1|mult_46t:auto_generated|w569w[0]" File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/db/mult_46t.tdf Line: 75
-        Warning (14320): Synthesized away node "cpu:mycpu|alu:alu_f|lpm_mult:Mult1|mult_46t:auto_generated|mac_out4" File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/db/mult_46t.tdf Line: 80
-        Warning (14320): Synthesized away node "cpu:mycpu|alu:alu_f|lpm_mult:Mult1|mult_46t:auto_generated|mac_out6" File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/db/mult_46t.tdf Line: 85
-        Warning (14320): Synthesized away node "cpu:mycpu|alu:alu_f|lpm_mult:Mult1|mult_46t:auto_generated|mac_out8" File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/db/mult_46t.tdf Line: 90
+Info (12130): Elaborated megafunction instantiation "cpu:mycpu|alu:alu_f|lpm_mult:Mult1" File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/alu.sv Line: 22
+Info (12133): Instantiated megafunction "cpu:mycpu|alu:alu_f|lpm_mult:Mult1" with the following parameter: File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/alu.sv Line: 22
+    Info (12134): Parameter "LPM_WIDTHA" = "32"
+    Info (12134): Parameter "LPM_WIDTHB" = "32"
+    Info (12134): Parameter "LPM_WIDTHP" = "64"
+    Info (12134): Parameter "LPM_WIDTHR" = "64"
+    Info (12134): Parameter "LPM_WIDTHS" = "1"
+    Info (12134): Parameter "LPM_REPRESENTATION" = "SIGNED"
+    Info (12134): Parameter "INPUT_A_IS_CONSTANT" = "NO"
+    Info (12134): Parameter "INPUT_B_IS_CONSTANT" = "NO"
+    Info (12134): Parameter "MAXIMIZE_SPEED" = "5"
+Info (12021): Found 1 design units, including 1 entities, in source file db/mult_46t.tdf
+    Info (12023): Found entity 1: mult_46t File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/db/mult_46t.tdf Line: 30
 Warning (12241): 1 hierarchies have connectivity warnings - see the Connectivity Checks report folder
+Info (13014): Ignored 456 buffer(s)
+    Info (13019): Ignored 456 SOFT buffer(s)
 Warning (13024): Output pins are stuck at VCC or GND
     Warning (13410): Pin "LEDG[8]" is stuck at GND File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/top.sv Line: 14
-    Warning (13410): Pin "HEX0[0]" is stuck at GND File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/top.sv Line: 24
-    Warning (13410): Pin "HEX0[1]" is stuck at GND File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/top.sv Line: 24
-    Warning (13410): Pin "HEX0[2]" is stuck at GND File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/top.sv Line: 24
-    Warning (13410): Pin "HEX0[3]" is stuck at GND File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/top.sv Line: 24
-    Warning (13410): Pin "HEX0[4]" is stuck at GND File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/top.sv Line: 24
-    Warning (13410): Pin "HEX0[5]" is stuck at GND File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/top.sv Line: 24
-    Warning (13410): Pin "HEX0[6]" is stuck at VCC File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/top.sv Line: 24
-    Warning (13410): Pin "HEX1[0]" is stuck at GND File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/top.sv Line: 25
-    Warning (13410): Pin "HEX1[1]" is stuck at GND File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/top.sv Line: 25
-    Warning (13410): Pin "HEX1[2]" is stuck at GND File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/top.sv Line: 25
-    Warning (13410): Pin "HEX1[3]" is stuck at GND File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/top.sv Line: 25
-    Warning (13410): Pin "HEX1[4]" is stuck at GND File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/top.sv Line: 25
-    Warning (13410): Pin "HEX1[5]" is stuck at GND File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/top.sv Line: 25
-    Warning (13410): Pin "HEX1[6]" is stuck at VCC File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/top.sv Line: 25
-    Warning (13410): Pin "HEX2[0]" is stuck at GND File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/top.sv Line: 26
-    Warning (13410): Pin "HEX2[1]" is stuck at GND File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/top.sv Line: 26
-    Warning (13410): Pin "HEX2[2]" is stuck at GND File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/top.sv Line: 26
-    Warning (13410): Pin "HEX2[3]" is stuck at GND File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/top.sv Line: 26
-    Warning (13410): Pin "HEX2[4]" is stuck at GND File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/top.sv Line: 26
-    Warning (13410): Pin "HEX2[5]" is stuck at GND File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/top.sv Line: 26
-    Warning (13410): Pin "HEX2[6]" is stuck at VCC File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/top.sv Line: 26
-    Warning (13410): Pin "HEX3[0]" is stuck at GND File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/top.sv Line: 27
-    Warning (13410): Pin "HEX3[1]" is stuck at GND File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/top.sv Line: 27
-    Warning (13410): Pin "HEX3[2]" is stuck at GND File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/top.sv Line: 27
-    Warning (13410): Pin "HEX3[3]" is stuck at GND File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/top.sv Line: 27
-    Warning (13410): Pin "HEX3[4]" is stuck at GND File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/top.sv Line: 27
-    Warning (13410): Pin "HEX3[5]" is stuck at GND File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/top.sv Line: 27
-    Warning (13410): Pin "HEX3[6]" is stuck at VCC File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/top.sv Line: 27
-    Warning (13410): Pin "HEX4[0]" is stuck at GND File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/top.sv Line: 28
-    Warning (13410): Pin "HEX4[1]" is stuck at GND File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/top.sv Line: 28
-    Warning (13410): Pin "HEX4[2]" is stuck at GND File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/top.sv Line: 28
-    Warning (13410): Pin "HEX4[3]" is stuck at GND File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/top.sv Line: 28
-    Warning (13410): Pin "HEX4[4]" is stuck at GND File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/top.sv Line: 28
-    Warning (13410): Pin "HEX4[5]" is stuck at GND File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/top.sv Line: 28
-    Warning (13410): Pin "HEX4[6]" is stuck at VCC File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/top.sv Line: 28
-    Warning (13410): Pin "HEX5[0]" is stuck at GND File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/top.sv Line: 29
-    Warning (13410): Pin "HEX5[1]" is stuck at GND File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/top.sv Line: 29
-    Warning (13410): Pin "HEX5[2]" is stuck at GND File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/top.sv Line: 29
-    Warning (13410): Pin "HEX5[3]" is stuck at GND File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/top.sv Line: 29
-    Warning (13410): Pin "HEX5[4]" is stuck at GND File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/top.sv Line: 29
-    Warning (13410): Pin "HEX5[5]" is stuck at GND File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/top.sv Line: 29
-    Warning (13410): Pin "HEX5[6]" is stuck at VCC File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/top.sv Line: 29
-    Warning (13410): Pin "HEX6[0]" is stuck at GND File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/top.sv Line: 30
-    Warning (13410): Pin "HEX6[1]" is stuck at GND File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/top.sv Line: 30
-    Warning (13410): Pin "HEX6[2]" is stuck at GND File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/top.sv Line: 30
-    Warning (13410): Pin "HEX6[3]" is stuck at GND File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/top.sv Line: 30
-    Warning (13410): Pin "HEX6[4]" is stuck at GND File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/top.sv Line: 30
-    Warning (13410): Pin "HEX6[5]" is stuck at GND File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/top.sv Line: 30
-    Warning (13410): Pin "HEX6[6]" is stuck at VCC File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/top.sv Line: 30
-    Warning (13410): Pin "HEX7[0]" is stuck at GND File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/top.sv Line: 32
-    Warning (13410): Pin "HEX7[1]" is stuck at GND File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/top.sv Line: 32
-    Warning (13410): Pin "HEX7[2]" is stuck at GND File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/top.sv Line: 32
-    Warning (13410): Pin "HEX7[3]" is stuck at GND File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/top.sv Line: 32
-    Warning (13410): Pin "HEX7[4]" is stuck at GND File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/top.sv Line: 32
-    Warning (13410): Pin "HEX7[5]" is stuck at GND File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/top.sv Line: 32
-    Warning (13410): Pin "HEX7[6]" is stuck at VCC File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/top.sv Line: 32
 Info (286030): Timing-Driven Synthesis is running
-Info (17049): 183 registers lost all their fanouts during netlist optimizations.
 Info (16010): Generating hard_block partition "hard_block:auto_generated_inst"
     Info (16011): Adding 0 node(s), including 0 DDIO, 0 PLL, 0 transceiver and 0 LCELL
-Warning (21074): Design contains 24 input pin(s) that do not drive logic
+Warning (21074): Design contains 5 input pin(s) that do not drive logic
     Warning (15610): No output dependent on input pin "CLOCK2_50" File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/top.sv Line: 10
     Warning (15610): No output dependent on input pin "CLOCK3_50" File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/top.sv Line: 11
     Warning (15610): No output dependent on input pin "KEY[1]" File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/top.sv Line: 18
     Warning (15610): No output dependent on input pin "KEY[2]" File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/top.sv Line: 18
     Warning (15610): No output dependent on input pin "KEY[3]" File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/top.sv Line: 18
-    Warning (15610): No output dependent on input pin "SW[0]" File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/top.sv Line: 21
-    Warning (15610): No output dependent on input pin "SW[1]" File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/top.sv Line: 21
-    Warning (15610): No output dependent on input pin "SW[2]" File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/top.sv Line: 21
-    Warning (15610): No output dependent on input pin "SW[3]" File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/top.sv Line: 21
-    Warning (15610): No output dependent on input pin "SW[4]" File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/top.sv Line: 21
-    Warning (15610): No output dependent on input pin "SW[5]" File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/top.sv Line: 21
-    Warning (15610): No output dependent on input pin "SW[6]" File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/top.sv Line: 21
-    Warning (15610): No output dependent on input pin "SW[7]" File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/top.sv Line: 21
-    Warning (15610): No output dependent on input pin "SW[8]" File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/top.sv Line: 21
-    Warning (15610): No output dependent on input pin "SW[9]" File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/top.sv Line: 21
-    Warning (15610): No output dependent on input pin "SW[10]" File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/top.sv Line: 21
-    Warning (15610): No output dependent on input pin "SW[11]" File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/top.sv Line: 21
-    Warning (15610): No output dependent on input pin "SW[12]" File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/top.sv Line: 21
-    Warning (15610): No output dependent on input pin "SW[13]" File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/top.sv Line: 21
-    Warning (15610): No output dependent on input pin "SW[14]" File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/top.sv Line: 21
-    Warning (15610): No output dependent on input pin "SW[15]" File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/top.sv Line: 21
-    Warning (15610): No output dependent on input pin "SW[16]" File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/top.sv Line: 21
-    Warning (15610): No output dependent on input pin "SW[17]" File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/top.sv Line: 21
-    Warning (15610): No output dependent on input pin "KEY[0]" File: /acct/jsnowden/Desktop/csce-611/lab-4/lab_riu/top.sv Line: 18
-Info (21057): Implemented 168 device resources after synthesis - the final resource count might be different
+Info (21057): Implemented 2182 device resources after synthesis - the final resource count might be different
     Info (21058): Implemented 25 input pins
     Info (21059): Implemented 83 output pins
-    Info (21061): Implemented 60 logic cells
-Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 189 warnings
-    Info: Peak virtual memory: 1029 megabytes
-    Info: Processing ended: Wed Dec  2 19:55:30 2026
-    Info: Elapsed time: 00:00:10
-    Info: Total CPU time (on all processors): 00:00:17
+    Info (21061): Implemented 1994 logic cells
+    Info (21064): Implemented 64 RAM segments
+    Info (21062): Implemented 16 DSP elements
+Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 27 warnings
+    Info: Peak virtual memory: 1041 megabytes
+    Info: Processing ended: Thu Dec  3 20:43:16 2026
+    Info: Elapsed time: 00:00:13
+    Info: Total CPU time (on all processors): 00:00:22
 
 
